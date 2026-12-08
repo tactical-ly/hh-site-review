@@ -1063,10 +1063,12 @@ details[open] .hh-pm::after{transform:rotate(0deg)}
   });
 })();
 </script>
-<style>.hh-mcard{cursor:pointer;transition:box-shadow 250ms cubic-bezier(.23,1,.32,1)}
-@media (hover:hover) and (pointer:fine){.hh-mcard:hover{box-shadow:0 0 0 1px #C2D4F4,0 -10px 48px -20px rgba(15,42,92,.5)!important}.hh-mcard:hover .hh-lime{background:#0F2A5C!important;color:#C8F169!important}.hh-mcard:hover .hh-lime svg{transform:translateX(4px)}}
+<style>.hh-mcard{cursor:pointer;transition:translate 250ms cubic-bezier(.23,1,.32,1),box-shadow 250ms cubic-bezier(.23,1,.32,1)}
+.hh-mcard img{transition:scale 600ms cubic-bezier(.23,1,.32,1)}
+.hh-mcard .hh-lime{transition:background-color 200ms,color 200ms}
 .hh-mcard .hh-lime svg{transition:transform 200ms cubic-bezier(.23,1,.32,1)}
-@media (prefers-reduced-motion:reduce){.hh-mcard,.hh-mcard .hh-lime svg{transition:none}}</style>
+@media (hover:hover) and (pointer:fine){.hh-mcard:hover{translate:0 -4px;box-shadow:0 28px 48px -20px rgba(15,42,92,.45)!important}.hh-mcard:hover .hh-par-in{scale:1.04}.hh-mcard:hover .hh-lime{background:#0F2A5C!important;color:#C8F169!important}.hh-mcard:hover .hh-lime svg{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.hh-mcard,.hh-mcard img,.hh-mcard .hh-lime svg{transition:none}.hh-mcard:hover{translate:none}.hh-mcard:hover .hh-par-in{scale:none}}</style>
 <script>document.querySelectorAll('.hh-mcard').forEach(function(c){var a=c.querySelector('a[href$=".html"]');if(!a)return;c.addEventListener('click',function(e){if(e.target.closest('a,button'))return;if(window.getSelection&&String(window.getSelection()))return;location.href=a.getAttribute('href')})})</script>
 </body>
 </html>
