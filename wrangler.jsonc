@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hh-site-review",
+  "account_id": "bb83a0576d4aac47bd0ad63259532d66",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "hirehealth.tactical.ly", "custom_domain": true }],
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash"
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "hh-site-review", "database_id": "edefe712-8f9b-445a-bb1b-b23463139ce4" }
+  ],
+  "observability": { "enabled": true }
+  // Secrets (set with `wrangler secret put`): SITE_PASSWORD, ADMIN_PASSWORD, COOKIE_SECRET
+}

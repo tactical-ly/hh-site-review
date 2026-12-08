@@ -1,0 +1,3 @@
+/* Page-level styles for the review layer (the rest lives in a shadow root) */
+html.hhr-on, html.hhr-on * { cursor: crosshair !important; }
+html.hhr-on #hhr-host, html.hhr-on #hhr-host * { cursor: auto !important; }

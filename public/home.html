@@ -1,0 +1,1074 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hire Health home page, option C</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#245FCC}a:hover{color:#3871DC}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.hh-btn{transition:transform 140ms cubic-bezier(0.23,1,0.32,1),background-color 180ms cubic-bezier(0.23,1,0.32,1),color 180ms cubic-bezier(0.23,1,0.32,1)}
+.hh-btn:active{transform:scale(0.97)}
+@media (hover:hover) and (pointer:fine){.hh-lime:hover{background:#0F2A5C !important;color:#C8F169 !important}.hh-out:hover{background:#0F2A5C !important;color:#FFFFFF !important}.hh-nav:hover{color:#245FCC !important}}
+
+.hh-in{animation:hhIn 600ms cubic-bezier(0.23,1,0.32,1) both;animation-delay:var(--d,0ms)}
+.hh-in-lead{--rise:12px}.hh-in-sup{--rise:8px}.hh-in-fade{--rise:0px}
+.hh-in-panel{--rise:16px;animation-duration:700ms}
+.hh-draw{stroke-dasharray:100;stroke-dashoffset:100;animation:hhDraw 1200ms linear 650ms forwards}
+@keyframes hhIn{from{opacity:0;transform:translateY(var(--rise,8px))}}
+@keyframes hhDraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.hh-in{animation:hhFade 300ms ease both;animation-delay:0ms}.hh-draw{animation:none;stroke-dashoffset:0}}
+@keyframes hhFade{from{opacity:0}}
+.hh-btn:focus-visible{outline:3px solid #245FCC;outline-offset:3px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #245FCC;outline-offset:3px;border-radius:8px}
+.hh-num{font-variant-numeric:tabular-nums}
+/* HH-MOTION START */
+/* Hire Health motion layer. Static-safe: nothing hides unless JS adds .hh-motion */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1)}
+
+/* Buttons: press feedback everywhere, colour swap on real hover only */
+.hh-btn{transition:transform 140ms var(--ease-out),background-color 180ms var(--ease-out),color 180ms var(--ease-out)}
+.hh-btn:active{transform:scale(0.97)}
+@media (hover:hover) and (pointer:fine){.hh-lime:hover{background:#0F2A5C!important;color:#C8F169!important}}
+
+/* ECG strips: monitor-style sweep runs in SVG (SMIL); a static trace stands in for reduced motion */
+.hh-ecg-static{display:none}
+
+/* Live blood pressure card */
+.hh-live-ring{animation:hhLive 1.8s cubic-bezier(0.23,1,0.32,1) infinite}
+@keyframes hhLive{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.6);opacity:0}}
+[data-bp-cuff]{transition:transform 200ms var(--ease-out)}
+.is-measuring [data-bp-cuff]{transform:scaleX(1)!important;transition:transform 1400ms linear}
+.is-measuring [data-bp-tile="latest"] [data-bp-val]{opacity:.35;transition:opacity 200ms ease}
+[data-bp-val].is-new,[data-hr-val].is-new{animation:hhNew 450ms var(--ease-out)}
+@keyframes hhNew{from{opacity:0;transform:translateY(4px)}}
+[data-bp-plot].is-shifting,.hh-motion .is-in [data-bp-now].is-shifting,[data-bp-now].is-shifting{transition:transform 600ms var(--ease-in-out)}
+
+/* Scroll reveals, once per element */
+.hh-motion [data-r]{opacity:0;transform:translateY(var(--rise,12px))}
+.hh-motion [data-r].is-in{opacity:1;transform:none;transition:opacity 650ms var(--ease-out) var(--d,0ms),transform 650ms var(--ease-out) var(--d,0ms)}
+
+/* How it works: the line draws, steps arrive as it passes them */
+.hh-motion [data-line]{stroke-dasharray:100;stroke-dashoffset:100}
+.hh-motion .is-in [data-line],.hh-motion [data-line].is-in{stroke-dashoffset:0;transition:stroke-dashoffset 1200ms linear 100ms}
+.hh-motion [data-conn]{transform:scaleY(0);transform-origin:top}
+.hh-motion .is-in [data-conn]{transform:none;transition:transform 450ms var(--ease-out) calc(var(--d,0ms) + 220ms)}
+
+/* Report card: readings draw in, then the points land */
+.hh-motion [data-chart]{stroke-dasharray:100;stroke-dashoffset:100}
+.hh-motion .is-in [data-chart]{stroke-dashoffset:0;transition:stroke-dashoffset 1100ms var(--ease-in-out) var(--ld,250ms)}
+.hh-motion [data-dot]{opacity:0}
+.hh-motion .is-in [data-dot]{opacity:1;transition:opacity 300ms var(--ease-out) 1250ms}
+
+/* Monitor cards: the whole card is the link; lift, image zoom and button swap on hover */
+.hh-card{position:relative;isolation:isolate;transition:transform 250ms var(--ease-out)}
+.hh-card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;box-shadow:0 28px 48px -20px rgba(15,42,92,.45);opacity:0;transition:opacity 250ms var(--ease-out)}
+.hh-card .hh-btn::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.hh-card .hh-btn:active{transform:none}
+.hh-card:active{transform:scale(0.985);transition-duration:140ms}
+.hh-card-media img{transition:transform 600ms var(--ease-out)}
+.hh-card-arrow{transition:transform 200ms var(--ease-out)}
+.hh-card:has(.hh-btn:focus-visible){outline:3px solid #C8F169;outline-offset:4px}
+@media (hover:hover) and (pointer:fine){
+  .hh-card:hover{transform:translateY(-4px)}
+  .hh-card:hover::before{opacity:1}
+  .hh-card:hover .hh-card-media img{transform:scale(1.04)}
+  .hh-card:hover .hh-lime{background:#0F2A5C!important;color:#C8F169!important}
+  .hh-card:hover .hh-card-arrow{transform:translateX(4px)}
+}
+
+/* Report stack: cards sit off-centre like a hand of cards; drag the top one away or pick the one behind */
+.hh-stack{display:grid;touch-action:pan-y}
+[data-page]{overflow-x:clip}
+.hh-stack>[data-report]{grid-area:1/1;z-index:2;transform:var(--pose-front);box-shadow:0 22px 40px -22px rgba(15,42,92,.55);transition:transform 450ms var(--ease-out)}
+.hh-stack>[data-report].is-back{z-index:1;transform:var(--pose-back);cursor:pointer}
+.hh-stack>[data-report].is-back::after,.hh-stack>[data-report].is-tinting::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(194,212,244,.5);pointer-events:none}
+.hh-stack.is-dragging{user-select:none;-webkit-user-select:none}
+.hh-stack-btn{border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#FFFFFF;transition:transform 140ms var(--ease-out),background-color 180ms var(--ease-out),color 180ms var(--ease-out),border-color 180ms var(--ease-out)}
+.hh-stack-btn[aria-pressed="true"]{background:#C8F169;border-color:#C8F169;color:#0F2A5C}
+.hh-stack-btn:active{transform:scale(0.97)}
+.hh-stack-btn:focus-visible{outline:3px solid #C8F169;outline-offset:3px}
+.hh-switch{font:inherit;font-weight:700;color:#0F2A5C;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:#C2D4F4;transition:text-decoration-color 180ms var(--ease-out)}
+.hh-switch[aria-pressed="true"]{text-decoration-color:#C8F169;text-decoration-thickness:3px}
+.hh-switch:focus-visible{outline:3px solid #C8F169;outline-offset:2px;border-radius:4px}
+@media (hover:hover) and (pointer:fine){
+  .hh-stack>[data-report]:not(.is-back){cursor:grab}
+  .hh-stack.is-dragging>[data-report]{cursor:grabbing}
+  .hh-stack-panel:hover .hh-stack>[data-report].is-back,.hh-stack.is-peek>[data-report].is-back{transform:var(--pose-hover)}
+  .hh-switch:hover{text-decoration-color:#245FCC}
+  .hh-stack-btn[aria-pressed="false"]:hover{border-color:#FFFFFF;background:rgba(255,255,255,.12)}
+}
+
+/* Text links with an arrow nudge on hover */
+.hh-arrow svg{transition:transform 200ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.hh-arrow:hover svg{transform:translateX(3px)}}
+
+/* FAQ: plus turns to minus, answer opens smoothly where supported */
+details{interpolate-size:allow-keywords}
+details::details-content{height:0;overflow:hidden;opacity:0;transition:height 250ms var(--ease-out),opacity 250ms var(--ease-out),content-visibility 250ms allow-discrete}
+details[open]::details-content{height:auto;opacity:1}
+.hh-pm{position:relative;flex:none;width:18px;height:18px;margin-top:5px}
+.hh-pm::before,.hh-pm::after{content:"";position:absolute;left:0;right:0;top:8px;height:2.5px;border-radius:2px;background:#245FCC;transition:transform 250ms var(--ease-out)}
+.hh-pm::after{transform:rotate(90deg)}
+details[open] .hh-pm::after{transform:rotate(0deg)}
+
+@media (prefers-reduced-motion:reduce){
+  .hh-ecg-static{display:inline}
+  .hh-ecg-live,.hh-ring{display:none}
+  .hh-live-ring,[data-bp-val].is-new,[data-hr-val].is-new{animation:none}
+  [data-bp-plot].is-shifting,[data-bp-now].is-shifting,.is-measuring [data-bp-cuff]{transition:none}
+  .hh-motion [data-r]{transform:none}
+  .hh-motion [data-r].is-in{transition:opacity 300ms ease}
+  .hh-motion [data-line],.hh-motion [data-chart]{stroke-dashoffset:0;transition:none!important}
+  .hh-motion [data-dot]{opacity:1;transition:none!important}
+  .hh-motion [data-conn]{transform:none;transition:none!important}
+  details::details-content,.hh-pm::after{transition:none}
+  .hh-card,.hh-card-media img,.hh-card-arrow,.hh-stack>[data-report],.hh-stack-btn{transition:none}
+  .hh-card:hover,.hh-card:active,.hh-card:hover .hh-card-media img,.hh-card:hover .hh-card-arrow{transform:none!important}
+}
+
+/* HH-MOTION END */
+
+/* EASY START */
+/* "Easy for you": pinned while you scroll; the heading blurs in word by word, then the tiles arrive one by one */
+.hh-easy{border-bottom:1px solid #E3EAF6}
+.hh-motion .hh-easy{height:250vh;position:relative}
+.hh-motion .hh-easy-pin{position:sticky;top:0;min-height:100vh;min-height:100svh}
+.hh-motion .hh-tile{opacity:0;filter:blur(8px);transform:translateY(90px) scale(0.94);transition:opacity 450ms var(--ease-out),filter 450ms var(--ease-out),transform 450ms var(--ease-out)}
+.hh-motion .hh-tile.is-in{opacity:1;filter:blur(0);transform:none;transition:opacity 800ms var(--ease-out),filter 800ms var(--ease-out),transform 900ms var(--ease-out)}
+
+/* Monitor stack: cards stick and stack; the one underneath steps back as the next covers it */
+.hh-mcard{transform-origin:50% 0;will-change:transform}
+.hh-mcard::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#E6EDFA;opacity:calc(var(--dim,0) * .55);pointer-events:none}
+
+/* Monitor panels: the photo drifts slightly against the scroll */
+.hh-par-in{transform:scale(1.08);will-change:transform}
+
+@media (prefers-reduced-motion:reduce){
+  .hh-motion .hh-easy{height:auto}
+  .hh-motion .hh-easy-pin{position:static;min-height:0}
+  .hh-motion .hh-tile{filter:none;transform:none}
+  .hh-motion .hh-tile.is-in{transition:opacity 300ms ease}
+  .hh-par-in,.hh-mcard{transform:none!important}
+}
+/* EASY END */
+/* OPTION B START */
+.hh-pixel{position:relative;isolation:isolate;background:#FFFFFF}
+.hh-tg{display:inline-block;animation:hhTg 500ms ease both;animation-delay:calc(var(--i) * 200ms)}
+@keyframes hhTg{from{opacity:0;filter:blur(10px)}}
+.hh-float{box-shadow:0 26px 50px -26px rgba(15,42,92,.6)}
+.hh-photo{box-shadow:0 44px 80px -40px rgba(15,42,92,.65);transform-origin:50% 40%}
+@media (prefers-reduced-motion:reduce){.hh-tg{animation:hhFade 300ms ease both;animation-delay:0ms}}
+/* depth layers: heartbeat trace (back), photo, floating card, delivery pill (front) */
+.hh-trace{position:absolute;z-index:-1;left:0;right:0;pointer-events:none;overflow:visible}
+.hh-pixel-d .hh-trace{top:62%;height:200px;-webkit-mask-image:linear-gradient(90deg,transparent 47%,#000 56%);mask-image:linear-gradient(90deg,transparent 47%,#000 56%)}
+.hh-pixel-m .hh-trace{display:none}
+.hh-trace path{fill:none;stroke:#245FCC;stroke-opacity:.3;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
+.hh-motion .hh-trace path{animation:hhTrace 2400ms cubic-bezier(0.23,1,0.32,1) 500ms both}
+@keyframes hhTrace{from{stroke-dashoffset:1}}
+.hh-pill{position:absolute;z-index:2}
+.hh-pixel-d .hh-pill{top:-24px;right:32px}
+.hh-pixel-m .hh-pill{top:-18px;right:12px}
+.hh-pill>div{display:flex;align-items:center;gap:10px;background:#FFFFFF;border-radius:999px;padding:8px 16px 8px 8px;box-shadow:0 0 0 1px #E3EAF6,0 18px 40px -20px rgba(15,42,92,.55);font-weight:600;font-size:15px;color:#0F2A5C;white-space:nowrap}
+.hh-pill i{width:32px;height:32px;border-radius:999px;background:#C8F169;display:grid;place-items:center}
+.hh-pixel-m .hh-pill>div{font-size:14px;padding:6px 14px 6px 6px}
+.hh-pixel-m .hh-pill i{width:28px;height:28px}
+.hh-float,.hh-pill,.hh-trace,.hh-photo,[data-par-copy]{will-change:transform}
+.hh-veil::before{display:none}
+.hh-txt{display:flex;flex-direction:column;gap:20px}
+@media (max-width:480px){nav.hh-chip{left:6px;right:6px;justify-content:center;flex-wrap:wrap;border-radius:18px;font-size:11.5px}nav.hh-chip a,nav.hh-chip button{padding:6px 7px}nav.hh-chip>span{display:none!important}}
+@media (prefers-reduced-motion:reduce){.hh-float,.hh-pill,.hh-trace,.hh-photo,[data-par-copy]{will-change:auto}}
+/* OPTION B END */
+/* OPTION B SCROLL START */
+.hh-bar{position:fixed;z-index:40;top:16px;left:50%;transform:translateX(-50%);width:min(1240px,calc(100% - 48px));box-sizing:border-box;border-radius:24px;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 30px -18px rgba(15,42,92,.45);transition:box-shadow 300ms cubic-bezier(0.23,1,0.32,1),background-color 300ms cubic-bezier(0.23,1,0.32,1)}
+.hh-bar.is-scrolled{background:rgba(255,255,255,.92);box-shadow:0 18px 40px -20px rgba(15,42,92,.55)}
+.hh-bar>div{max-width:none!important;padding:12px 12px 12px 24px!important;flex-wrap:nowrap!important}
+.hh-bar-m{position:fixed;z-index:40;top:10px;left:50%;transform:translateX(-50%);width:min(370px,calc(100% - 20px));box-sizing:border-box;border-radius:20px;border:1px solid rgba(255,255,255,.7)!important;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 10px 30px -18px rgba(15,42,92,.45);padding:6px 6px 6px 16px!important;transition:box-shadow 300ms cubic-bezier(0.23,1,0.32,1),background-color 300ms cubic-bezier(0.23,1,0.32,1)}
+.hh-bar-m.is-scrolled{background:rgba(255,255,255,.92);box-shadow:0 18px 40px -20px rgba(15,42,92,.55)}
+.hh-full{min-height:max(100svh,720px);overflow:clip;box-sizing:border-box}
+.hh-full-d{display:flex;flex-direction:column;justify-content:center}
+.hh-full-d>div:not(.hh-feral){width:100%;box-sizing:border-box}
+.hh-veil{position:relative}
+.hh-veil::before{content:'';position:absolute;z-index:-1;inset:-90px -110px -90px -200px;background:radial-gradient(closest-side,rgba(238,243,252,.85),rgba(238,243,252,.55) 55%,rgba(238,243,252,0));pointer-events:none}
+
+.hh-motion .hh-bt{display:inline-block;opacity:0}
+.hh-motion .is-in .hh-bt{animation:hhBt 700ms cubic-bezier(0.23,1,0.32,1) both;animation-delay:calc(var(--d,0ms) + 120ms + var(--i) * 110ms)}
+@keyframes hhBt{0%{opacity:0;filter:blur(10px);transform:translateY(-0.4em)}50%{opacity:.5;filter:blur(5px);transform:translateY(0.06em)}100%{opacity:1;filter:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.hh-motion .hh-bt{opacity:1}.hh-motion .is-in .hh-bt{animation:none}}
+/* OPTION B SCROLL END */
+
+
+
+
+
+
+/* JO START: Meet Jo photo without the blue panel, floating story card, parallax */
+.hh-jo{position:relative}
+.hh-jo-img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 50%;border-radius:32px;display:block;box-shadow:0 44px 80px -40px rgba(15,42,92,.65)}
+.hh-jo-card{position:absolute;z-index:1;left:-36px;bottom:36px;display:flex;align-items:center;gap:14px;background:#FFFFFF;border-radius:20px;padding:14px 22px 14px 14px;text-decoration:none;color:#0F2A5C;box-shadow:0 0 0 1px #E3EAF6,0 26px 50px -26px rgba(15,42,92,.6);transition:box-shadow 250ms var(--ease-out)}
+.hh-jo-ico{flex:none;width:44px;height:44px;border-radius:999px;background:#C8F169;display:grid;place-items:center}
+.hh-jo-sub{display:block;font-size:14px;font-weight:600;color:#3B4A6B}
+.hh-jo-link{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px;color:#0F2A5C}
+.hh-jo-link svg{transition:transform 200ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.hh-jo-card:hover{box-shadow:0 0 0 1px #C2D4F4,0 30px 56px -24px rgba(15,42,92,.7)}.hh-jo-card:hover .hh-jo-link svg{transform:translateX(4px)}}
+.hh-jo-m .hh-jo-img{border-radius:22px}
+.hh-jo-m .hh-jo-card{left:12px;bottom:-26px;padding:12px 18px 12px 12px;gap:12px}
+.hh-jo-m .hh-jo-ico{width:38px;height:38px}
+.hh-jo-m .hh-jo-link{font-size:16px}
+[data-par]{will-change:transform}
+@media (prefers-reduced-motion:reduce){[data-par]{will-change:auto;transform:none!important}}
+.hh-jo-r .hh-jo-card{left:auto;right:-36px}
+/* JO END */
+
+/* TILES ALIGN START: each tile's icon, big word, subheading and line share rows across the set (subgrid), so they line up */
+@supports (grid-template-rows: subgrid){
+  .hh-tiles{row-gap:0!important;grid-template-rows:auto minmax(96px,1fr) auto auto auto}
+  .hh-tile{display:grid!important;grid-template-rows:subgrid;grid-row:span 5;row-gap:0!important}
+  .hh-tile>svg{grid-row:1}
+  .hh-tile>div{display:contents}
+  .hh-tile>div>:nth-child(1){grid-row:3;align-self:end}
+  .hh-tile>div>:nth-child(2){grid-row:4}
+  .hh-tile>div>:nth-child(3){grid-row:5}
+  .hh-tiles-2{grid-template-rows:repeat(2,auto minmax(24px,1fr) auto auto auto)}
+  .hh-tiles-2 .hh-tile:nth-child(-n+2){margin-bottom:12px}
+}
+.hh-tile>div>:nth-child(2){text-wrap:balance}
+/* TILES ALIGN END */
+/* MONITOR IMAGES: shown at 80% size, centred in their half of the card, until better photos arrive */
+.hh-mimg{width:80%;height:80%!important;align-self:center;justify-self:center}
+/* HIW START: How it works, steps land one per heartbeat (72 bpm) as the ECG draws through them */
+.hh-hiw{position:relative}
+.hh-strip{position:absolute;top:0;left:50%;width:100vw;height:80px;transform:translateX(-50%);overflow:visible;pointer-events:none}
+.hh-hiw-v .hh-strip{left:0;width:48px;height:100%;transform:none}
+.hh-strip path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hh-strip-base{stroke:#3871DC;stroke-width:3}
+.hh-strip-glow{stroke:#0F2A5C;stroke-width:4;stroke-dasharray:.05 1;stroke-dashoffset:1.05;opacity:0}
+.hh-hiw.is-done .hh-strip-glow{opacity:1;transition:opacity 800ms ease;animation:hhGlow 4.2s linear infinite}
+.hh-hiw.is-paused .hh-strip-glow{animation-play-state:paused}
+@keyframes hhGlow{from{stroke-dashoffset:1.05}to{stroke-dashoffset:0}}
+.hh-strip-head{fill:#0F2A5C;opacity:0}
+.hh-strip-halo{fill:#245FCC;opacity:0}
+.hh-hiw.is-run .hh-strip-head{opacity:1}.hh-hiw.is-run .hh-strip-halo{opacity:.18}
+.hh-hiw.is-done .hh-strip-head,.hh-hiw.is-done .hh-strip-halo{opacity:0;transition:opacity 500ms ease}
+.hh-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.hh-step{position:relative;padding-top:84px;display:flex}
+.hh-node{position:absolute;z-index:1;top:16px;left:2px;width:48px;height:48px;border-radius:999px;background:#0F2A5C;color:#FFFFFF;display:grid;place-items:center;font-family:'League Spartan',Figtree,sans-serif;font-weight:700;font-size:20px;padding-top:3px;box-sizing:border-box;box-shadow:0 0 0 6px #F2F6FD}
+.hh-node.is-last{background:#C8F169;color:#0F2A5C}
+.hh-node::after{content:'';position:absolute;inset:-6px;border-radius:inherit;border:2px solid #245FCC;opacity:0;pointer-events:none}
+.hh-step-card{flex:1;background:#FFFFFF;border-radius:24px;padding:26px 26px 30px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 #E3EAF6,0 24px 48px -36px rgba(15,42,92,.45);transition:transform 300ms var(--ease-out),box-shadow 300ms var(--ease-out)}
+.hh-step-ico{width:52px;height:52px;border-radius:16px;background:#E6EDFA;display:grid;place-items:center;margin-bottom:8px}
+.hh-step-num{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#3B4A6B}
+.hh-step-card h3{margin:0;font-family:'League Spartan',Figtree,sans-serif;font-weight:700;font-size:23px;line-height:1.15;color:#0F2A5C;padding-top:2px}
+.hh-step-card p{margin:0;color:#3B4A6B;font-size:17px;line-height:1.5}
+.hh-hiw-v{padding-top:72px}.hh-hiw-v .hh-steps{display:flex;flex-direction:column;gap:16px}
+.hh-hiw-v .hh-step{padding:0 0 0 64px}
+.hh-hiw-v .hh-node{top:18px;left:0;width:44px;height:44px;font-size:18px}
+.hh-hiw-v .hh-step-card{padding:20px 20px 22px;border-radius:20px;gap:8px}
+.hh-hiw-v .hh-step-ico{width:44px;height:44px;border-radius:14px;margin-bottom:4px}
+.hh-hiw-v .hh-step-card h3{font-size:20px}
+.hh-hiw-v .hh-step-card p{font-size:16px}
+/* steady hover: the ECG strip paints on its own layer, and hover only swaps cheap outline and colour, so nothing around it repaints or jitters */
+.hh-strip{will-change:transform}
+.hh-step-card{outline:2px solid transparent;outline-offset:-2px}
+.hh-hiw.is-settled .hh-step-card,.hh-hiw.is-settled .hh-node{transition:none!important;filter:none!important;transform:none!important}
+@media (hover:hover) and (pointer:fine){.hh-hiw.is-settled .hh-step:hover .hh-step-card{outline-color:#C2D4F4}.hh-hiw.is-settled .hh-step:hover .hh-step-ico{background:#C8F169}.hh-hiw.is-settled .hh-step:hover .hh-node{outline:3px solid #C2D4F4;outline-offset:6px}}
+.hh-motion .hh-hiw .hh-node{opacity:0;transform:scale(.3)}
+.hh-motion .hh-hiw .hh-step-card{opacity:0;transform:translateY(18px);filter:blur(6px)}
+.hh-motion .hh-step.is-on .hh-node{opacity:1;transform:none;transition:opacity 180ms ease-out,transform 560ms cubic-bezier(.34,1.56,.64,1)}
+.hh-motion .hh-step.is-on .hh-node::after{animation:hhRing 1000ms cubic-bezier(.23,1,.32,1)}
+@keyframes hhRing{0%{opacity:.7;transform:scale(.9)}100%{opacity:0;transform:scale(1.9)}}
+.hh-motion .hh-step.is-on .hh-step-card{opacity:1;transform:none;filter:none;transition:opacity 600ms var(--ease-out) 100ms,transform 750ms var(--ease-out) 100ms,filter 600ms var(--ease-out) 100ms,box-shadow 300ms var(--ease-out)}
+@media (prefers-reduced-motion:reduce){
+  .hh-motion .hh-hiw .hh-node,.hh-motion .hh-hiw .hh-step-card{opacity:1;transform:none;filter:none}
+  .hh-hiw .hh-strip-glow{display:none}.hh-node::after{display:none}
+}
+/* HIW END */
+/* NAVY CARDS START: monitor cards in navy (switch in the pill: Navy / White cards) */
+.hh-navy .hh-mcard{background:#0F2A5C!important;box-shadow:0 -10px 40px -20px rgba(15,42,92,.6)!important}
+.hh-navy .hh-mcard::after{background:#06142F}
+.hh-navy .hh-mcard h3{color:#FFFFFF!important}
+.hh-navy .hh-mcard [style*="color: #0F2A5C"]:not(.hh-btn){color:#FFFFFF!important}
+.hh-navy .hh-mcard p[style*="color: #0F2A5C"]{color:#E6EDFA!important}
+.hh-navy .hh-mcard [style*="color: #3B4A6B"]{color:#C2D4F4!important}
+.hh-navy .hh-mcard [style*="background: #FFFFFF"]{background:#0F2A5C!important}
+@media (hover:hover) and (pointer:fine){.hh-navy .hh-mcard .hh-lime:hover{background:#FFFFFF!important;color:#0F2A5C!important}}
+/* NAVY CARDS END */
+
+/* REVIEWS START: real Google reviews (5.0 from 5, 27 Nov 2026) */
+.hh-rv{margin:0;border-radius:24px;background:#FFFFFF;padding:30px 30px 28px;display:flex;flex-direction:column;gap:16px;box-shadow:0 1px 0 #E3EAF6,0 24px 48px -36px rgba(15,42,92,.4)}
+.hh-rv-stars{color:#245FCC;letter-spacing:2px;font-size:18px;line-height:1}
+.hh-rv blockquote{margin:0;font-size:18px;line-height:1.55;color:#0F2A5C}
+.hh-rv figcaption{margin-top:auto;display:flex;align-items:center;gap:12px;padding-top:6px}
+.hh-rv-av{flex:none;width:40px;height:40px;border-radius:999px;display:grid;place-items:center;font-family:'League Spartan',Figtree,sans-serif;font-weight:700;font-size:18px;padding-top:2px;box-sizing:border-box}
+.hh-rv-name{display:block;font-weight:700;font-size:16px;color:#0F2A5C}
+.hh-rv-meta{display:block;font-size:14px;color:#3B4A6B}
+.hh-rv-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px;align-items:stretch}
+.hh-rv-feat{grid-row:span 2;padding:40px 40px 34px;position:relative}
+.hh-rv-feat::before{content:'\201C';position:absolute;top:18px;right:32px;font-family:'League Spartan',Figtree,sans-serif;font-weight:700;font-size:120px;line-height:1;color:#C2D4F4}
+.hh-rv-feat blockquote{font-size:21px;line-height:1.55}
+@media (max-width:1020px){.hh-rv-grid{grid-template-columns:1fr 1fr}.hh-rv-feat{grid-row:auto;grid-column:1/-1}}
+.hh-rv-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 18px;scroll-padding:0 20px;scrollbar-width:none;align-items:flex-start;outline:none}
+.hh-rv-rail::-webkit-scrollbar{display:none}
+.hh-rv-rail .hh-rv{flex:0 0 84%;scroll-snap-align:start;padding:24px 22px 22px;gap:14px;border-radius:20px}
+.hh-rv-rail .hh-rv blockquote{font-size:16px}
+.hh-rv-dots{display:flex;justify-content:center;gap:8px;margin-top:-6px}
+.hh-rv-dots span{width:8px;height:8px;border-radius:999px;background:#C2D4F4;transition:width 300ms cubic-bezier(0.23,1,0.32,1),background-color 300ms ease}
+.hh-rv-dots span.is-on{width:24px;background:#245FCC}
+/* REVIEWS END */
+</style>
+<style>
+body{background:#FFFFFF}
+.hh-chip{position:fixed;bottom:16px;right:16px;z-index:50;display:flex;gap:2px;padding:4px;border-radius:999px;background:#0F2A5C;box-shadow:0 6px 20px rgba(15,42,92,.25);font:600 13px Figtree,system-ui,sans-serif}
+.hh-chip a,.hh-chip button{color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px;border:0;background:transparent;font:inherit;cursor:pointer}
+.hh-chip [aria-current]{background:#C8F169;color:#0F2A5C}
+.hh-chip :focus-visible{outline:2px solid #C8F169;outline-offset:2px}
+</style>
+
+<style>
+/* OPTION C: calmer version of B */
+.hh-motion .hh-hiw .hh-node,.hh-motion .hh-hiw .hh-step-card{opacity:1!important;transform:none!important;filter:none!important;transition:box-shadow 300ms var(--ease-out)!important}
+.hh-motion .hh-step.is-on .hh-node::after{animation:none!important}
+.hh-tg{animation:hhFade 500ms ease both!important;animation-delay:0ms!important}
+.hh-motion .hh-easy{height:auto!important}
+.hh-motion .hh-easy-pin{position:static!important;min-height:0!important}
+.hh-motion .hh-easy .hh-blur{opacity:0;transform:translateY(10px);filter:none!important;transition:opacity 600ms var(--ease-out),transform 600ms var(--ease-out)}
+.hh-motion .hh-easy .hh-blur.is-in{opacity:1;transform:none}
+.hh-motion .hh-tile{opacity:0!important;filter:none!important;transform:translateY(12px)!important;transition:opacity 600ms var(--ease-out),transform 600ms var(--ease-out)!important}
+.hh-motion .hh-tile.is-in{opacity:1!important;transform:none!important}
+.hh-motion .hh-tile:nth-child(2){transition-delay:80ms!important}.hh-motion .hh-tile:nth-child(3){transition-delay:140ms!important}.hh-motion .hh-tile:nth-child(4){transition-delay:190ms!important}
+.hh-motion .hh-hiw .hh-step-card{filter:none!important}
+.hh-mcard{position:relative!important;top:auto!important;transform:none!important;will-change:auto!important;margin:0!important;min-height:0!important}
+.hh-mcard::after{display:none}
+.hh-mstack{padding-bottom:0!important;display:grid;gap:20px}
+.hh-rv-grid>*{translate:none!important}
+@media (prefers-reduced-motion:reduce){.hh-motion .hh-easy .hh-blur,.hh-motion .hh-tile{opacity:1!important;transform:none!important}}
+</style>
+
+<style>
+.hh-mstack{grid-template-columns:1fr 1fr;gap:24px}
+.hh-mcard{padding:16px!important;border-radius:32px!important}
+.hh-mcard>div{grid-template-columns:1fr!important;height:auto!important;gap:0!important}
+.hh-mcard .hh-mimg{order:-1;width:100%!important;height:300px!important}
+.hh-mcard>div>div:not(.hh-mimg){padding:24px 16px 12px!important;gap:12px!important;justify-content:flex-start!important}
+.hh-mcard h3{font-size:40px!important;line-height:1.02!important}
+.hh-mcard p{font-size:18px!important}
+.hh-mcard>div>div:not(.hh-mimg)>div:first-of-type{margin-top:4px!important}
+</style>
+</head>
+<body>
+<nav class="hh-chip" aria-label="Prototype"><a href="index.html">All pages</a><a href="home.html" aria-current=page>Desktop</a><a href="home-mobile.html">Mobile</a></nav>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#245FCC}a:hover{color:#3871DC}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.hh-btn{transition:transform 140ms cubic-bezier(0.23,1,0.32,1),background-color 180ms cubic-bezier(0.23,1,0.32,1),color 180ms cubic-bezier(0.23,1,0.32,1)}
+.hh-btn:active{transform:scale(0.97)}
+@media (hover:hover) and (pointer:fine){.hh-lime:hover{background:#0F2A5C !important;color:#C8F169 !important}.hh-out:hover{background:#0F2A5C !important;color:#FFFFFF !important}.hh-nav:hover{color:#245FCC !important}}
+
+.hh-in{animation:hhIn 600ms cubic-bezier(0.23,1,0.32,1) both;animation-delay:var(--d,0ms)}
+.hh-in-lead{--rise:12px}.hh-in-sup{--rise:8px}.hh-in-fade{--rise:0px}
+.hh-in-panel{--rise:16px;animation-duration:700ms}
+.hh-draw{stroke-dasharray:100;stroke-dashoffset:100;animation:hhDraw 1200ms linear 650ms forwards}
+@keyframes hhIn{from{opacity:0;transform:translateY(var(--rise,8px))}}
+@keyframes hhDraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.hh-in{animation:hhFade 300ms ease both;animation-delay:0ms}.hh-draw{animation:none;stroke-dashoffset:0}}
+@keyframes hhFade{from{opacity:0}}
+.hh-btn:focus-visible{outline:3px solid #245FCC;outline-offset:3px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #245FCC;outline-offset:3px;border-radius:8px}
+.hh-num{font-variant-numeric:tabular-nums}
+/* HH-MOTION START */
+/* Hire Health motion layer. Static-safe: nothing hides unless JS adds .hh-motion */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1)}
+
+/* Buttons: press feedback everywhere, colour swap on real hover only */
+.hh-btn{transition:transform 140ms var(--ease-out),background-color 180ms var(--ease-out),color 180ms var(--ease-out)}
+.hh-btn:active{transform:scale(0.97)}
+@media (hover:hover) and (pointer:fine){.hh-lime:hover{background:#0F2A5C!important;color:#C8F169!important}}
+
+/* ECG strips: monitor-style sweep runs in SVG (SMIL); a static trace stands in for reduced motion */
+.hh-ecg-static{display:none}
+
+/* Live blood pressure card */
+.hh-live-ring{animation:hhLive 1.8s cubic-bezier(0.23,1,0.32,1) infinite}
+@keyframes hhLive{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.6);opacity:0}}
+[data-bp-cuff]{transition:transform 200ms var(--ease-out)}
+.is-measuring [data-bp-cuff]{transform:scaleX(1)!important;transition:transform 1400ms linear}
+.is-measuring [data-bp-tile="latest"] [data-bp-val]{opacity:.35;transition:opacity 200ms ease}
+[data-bp-val].is-new,[data-hr-val].is-new{animation:hhNew 450ms var(--ease-out)}
+@keyframes hhNew{from{opacity:0;transform:translateY(4px)}}
+[data-bp-plot].is-shifting,.hh-motion .is-in [data-bp-now].is-shifting,[data-bp-now].is-shifting{transition:transform 600ms var(--ease-in-out)}
+
+/* Scroll reveals, once per element */
+.hh-motion [data-r]{opacity:0;transform:translateY(var(--rise,12px))}
+.hh-motion [data-r].is-in{opacity:1;transform:none;transition:opacity 650ms var(--ease-out) var(--d,0ms),transform 650ms var(--ease-out) var(--d,0ms)}
+
+/* How it works: the line draws, steps arrive as it passes them */
+.hh-motion [data-line]{stroke-dasharray:100;stroke-dashoffset:100}
+.hh-motion .is-in [data-line],.hh-motion [data-line].is-in{stroke-dashoffset:0;transition:stroke-dashoffset 1200ms linear 100ms}
+.hh-motion [data-conn]{transform:scaleY(0);transform-origin:top}
+.hh-motion .is-in [data-conn]{transform:none;transition:transform 450ms var(--ease-out) calc(var(--d,0ms) + 220ms)}
+
+/* Report card: readings draw in, then the points land */
+.hh-motion [data-chart]{stroke-dasharray:100;stroke-dashoffset:100}
+.hh-motion .is-in [data-chart]{stroke-dashoffset:0;transition:stroke-dashoffset 1100ms var(--ease-in-out) var(--ld,250ms)}
+.hh-motion [data-dot]{opacity:0}
+.hh-motion .is-in [data-dot]{opacity:1;transition:opacity 300ms var(--ease-out) 1250ms}
+
+/* Monitor cards: the whole card is the link; lift, image zoom and button swap on hover */
+.hh-card{position:relative;isolation:isolate;transition:transform 250ms var(--ease-out)}
+.hh-card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;box-shadow:0 28px 48px -20px rgba(15,42,92,.45);opacity:0;transition:opacity 250ms var(--ease-out)}
+.hh-card .hh-btn::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.hh-card .hh-btn:active{transform:none}
+.hh-card:active{transform:scale(0.985);transition-duration:140ms}
+.hh-card-media img{transition:transform 600ms var(--ease-out)}
+.hh-card-arrow{transition:transform 200ms var(--ease-out)}
+.hh-card:has(.hh-btn:focus-visible){outline:3px solid #C8F169;outline-offset:4px}
+@media (hover:hover) and (pointer:fine){
+  .hh-card:hover{transform:translateY(-4px)}
+  .hh-card:hover::before{opacity:1}
+  .hh-card:hover .hh-card-media img{transform:scale(1.04)}
+  .hh-card:hover .hh-lime{background:#0F2A5C!important;color:#C8F169!important}
+  .hh-card:hover .hh-card-arrow{transform:translateX(4px)}
+}
+
+/* Report stack: cards sit off-centre like a hand of cards; drag the top one away or pick the one behind */
+.hh-stack{display:grid;touch-action:pan-y}
+[data-page]{overflow-x:clip}
+.hh-stack>[data-report]{grid-area:1/1;z-index:2;transform:var(--pose-front);box-shadow:0 22px 40px -22px rgba(15,42,92,.55);transition:transform 450ms var(--ease-out)}
+.hh-stack>[data-report].is-back{z-index:1;transform:var(--pose-back);cursor:pointer}
+.hh-stack>[data-report].is-back::after,.hh-stack>[data-report].is-tinting::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(194,212,244,.5);pointer-events:none}
+.hh-stack.is-dragging{user-select:none;-webkit-user-select:none}
+.hh-stack.is-pre>[data-report]{opacity:0}
+.hh-stack-btn{border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#FFFFFF;transition:transform 140ms var(--ease-out),background-color 180ms var(--ease-out),color 180ms var(--ease-out),border-color 180ms var(--ease-out)}
+.hh-stack-btn[aria-pressed="true"]{background:#C8F169;border-color:#C8F169;color:#0F2A5C}
+.hh-stack-btn:active{transform:scale(0.97)}
+.hh-stack-btn:focus-visible{outline:3px solid #C8F169;outline-offset:3px}
+.hh-switch{font:inherit;font-weight:700;color:#0F2A5C;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:#C2D4F4;transition:text-decoration-color 180ms var(--ease-out)}
+.hh-switch[aria-pressed="true"]{text-decoration-color:#C8F169;text-decoration-thickness:3px}
+.hh-switch:focus-visible{outline:3px solid #C8F169;outline-offset:2px;border-radius:4px}
+@media (hover:hover) and (pointer:fine){
+  .hh-stack>[data-report]:not(.is-back){cursor:grab}
+  .hh-stack.is-dragging>[data-report]{cursor:grabbing}
+  .hh-stack-panel:hover .hh-stack>[data-report].is-back,.hh-stack.is-peek>[data-report].is-back{transform:var(--pose-hover)}
+  .hh-switch:hover{text-decoration-color:#245FCC}
+  .hh-stack-btn[aria-pressed="false"]:hover{border-color:#FFFFFF;background:rgba(255,255,255,.12)}
+}
+
+/* Text links with an arrow nudge on hover */
+.hh-arrow svg{transition:transform 200ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.hh-arrow:hover svg{transform:translateX(3px)}}
+
+/* FAQ: plus turns to minus, answer opens smoothly where supported */
+details{interpolate-size:allow-keywords}
+details::details-content{height:0;overflow:hidden;opacity:0;transition:height 250ms var(--ease-out),opacity 250ms var(--ease-out),content-visibility 250ms allow-discrete}
+details[open]::details-content{height:auto;opacity:1}
+.hh-pm{position:relative;flex:none;width:18px;height:18px;margin-top:5px}
+.hh-pm::before,.hh-pm::after{content:"";position:absolute;left:0;right:0;top:8px;height:2.5px;border-radius:2px;background:#245FCC;transition:transform 250ms var(--ease-out)}
+.hh-pm::after{transform:rotate(90deg)}
+details[open] .hh-pm::after{transform:rotate(0deg)}
+
+@media (prefers-reduced-motion:reduce){
+  .hh-ecg-static{display:inline}
+  .hh-ecg-live,.hh-ring{display:none}
+  .hh-live-ring,[data-bp-val].is-new,[data-hr-val].is-new{animation:none}
+  [data-bp-plot].is-shifting,[data-bp-now].is-shifting,.is-measuring [data-bp-cuff]{transition:none}
+  .hh-motion [data-r]{transform:none}
+  .hh-motion [data-r].is-in{transition:opacity 300ms ease}
+  .hh-motion [data-line],.hh-motion [data-chart]{stroke-dashoffset:0;transition:none!important}
+  .hh-motion [data-dot]{opacity:1;transition:none!important}
+  .hh-motion [data-conn]{transform:none;transition:none!important}
+  details::details-content,.hh-pm::after{transition:none}
+  .hh-card,.hh-card-media img,.hh-card-arrow,.hh-stack>[data-report],.hh-stack-btn{transition:none}
+  .hh-card:hover,.hh-card:active,.hh-card:hover .hh-card-media img,.hh-card:hover .hh-card-arrow{transform:none!important}
+}
+
+/* HH-MOTION END */
+</style>
+</helmet>
+<div data-page style="background: #FFFFFF; font-family: Figtree, system-ui, sans-serif; color: #0F2A5C; font-size: 18px; line-height: 1.6">
+
+  <header class="hh-bar">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 18px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+      <a href="home.html" aria-label="Hire Health home" data-home style="display: inline-flex; text-decoration: none"><span style="display: inline-flex; align-items: center; gap: 12px"><svg aria-hidden="true" viewBox="0 0 100 92" style="height: 48px; width: auto; display: block; flex: none"><defs><clipPath id="lgH"><rect x="0" y="0" width="100" height="47"></rect></clipPath></defs><path d="M50 88 C22 68 4 52 4 31 C4 16 15 5 29 5 C38 5 45 10 50 18 C55 10 62 5 71 5 C85 5 96 16 96 31 C96 52 78 68 50 88 Z" fill="#245FCC"></path><path d="M50 88 C22 68 4 52 4 31 C4 16 15 5 29 5 C38 5 45 10 50 18 C55 10 62 5 71 5 C85 5 96 16 96 31 C96 52 78 68 50 88 Z" fill="#3871DC" clip-path="url(#lgH)"></path><path d="M9 47 H29 L33 41 L37 47 H41 L46.5 25 L53 69 L58 39 L61.5 47 H91" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 30px; line-height: 0.9; letter-spacing: 0.02em; color: #245FCC; padding-top: 4px">HIRE HEALTH</span><span style="font-family: Figtree, sans-serif; font-weight: 600; font-size: 10.5px; letter-spacing: 0.2em; color: #245FCC; line-height: 1">MEDICAL DEVICES FOR HIRE</span></span></span></a>
+      <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 30px; font-size: 17px; font-weight: 600">
+        <a class="hh-nav" href="monitors.html" style="color: #0F2A5C; text-decoration: none">Monitors</a>
+        <a class="hh-nav" href="how-it-works.html" style="color: #0F2A5C; text-decoration: none">How it works</a>
+        <a class="hh-nav" href="help.html" style="color: #0F2A5C; text-decoration: none">Help</a>
+        <a class="hh-nav" href="faqs.html" style="color: #0F2A5C; text-decoration: none">FAQs</a>
+        <a class="hh-nav" href="health-professionals.html" style="color: #0F2A5C; text-decoration: none">Health professionals</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 12px">
+        <a class="hh-btn hh-lime" href="monitors.html" style="display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 999px; background: #C8F169; color: #0F2A5C; font-weight: 700; font-size: 16px; text-decoration: none">Hire a monitor</a>
+        <a class="hh-nav" href="cart.html" style="display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 6px; color: #0F2A5C; font-weight: 600; font-size: 17px; text-decoration: none"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 8h10.8a1 1 0 0 1 1 .92l.86 10.9A1.1 1.1 0 0 1 18.16 21H5.84a1.1 1.1 0 0 1-1.1-1.18l.86-10.9a1 1 0 0 1 1-.92z"></path><path d="M9 11V7a3 3 0 0 1 6 0v4"></path></svg>Cart</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hh-pixel hh-pixel-d hh-full hh-full-d">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 136px 40px 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 56px; align-items: center">
+      <div class="hh-veil" data-par-copy style="display: flex; flex-direction: column; gap: 26px">
+        <div class="hh-in hh-in-fade" style="--d: 0ms; font-size: 16px; font-weight: 700; color: #0F2A5C">Holter and 24-hour blood pressure monitor hire</div>
+        <h1 aria-label="Monitor your heart or blood pressure at home" style="margin: 0; font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 68px; line-height: 1.02; letter-spacing: -0.015em"><span aria-hidden="true"><span class="hh-tg" style="--i: 0">Monitor</span> <span class="hh-tg" style="--i: 1">your</span> <span class="hh-tg" style="--i: 2">heart</span> <span class="hh-tg" style="--i: 3">or</span> <span class="hh-tg" style="--i: 4">blood</span> <span class="hh-tg" style="--i: 5">pressure</span> <span class="hh-tg" style="--i: 6">at</span> <span class="hh-tg" style="--i: 7">home</span></span></h1>
+        <p class="hh-in hh-in-sup" style="--d: 250ms; margin: 0; font-size: 21px; line-height: 1.55; color: #3B4A6B; max-width: 560px">Hire a Holter or 24-hour blood pressure monitor and wear it through your normal day. We send the report to your GP, without the public waiting list or the private clinic bill.</p>
+        <div class="hh-in hh-in-sup" style="--d: 350ms; display: flex; flex-wrap: wrap; gap: 14px; padding-top: 6px">
+          <a class="hh-btn hh-lime" href="monitors.html" style="display: inline-flex; align-items: center; height: 58px; padding: 0 30px; border-radius: 999px; background: #C8F169; color: #0F2A5C; font-weight: 700; font-size: 18px; text-decoration: none">Hire a monitor</a>
+          <a class="hh-btn hh-out" href="health-professionals.html" style="display: inline-flex; align-items: center; height: 58px; padding: 0 30px; border-radius: 999px; border: 2px solid #0F2A5C; box-sizing: border-box; background: #FFFFFF; color: #0F2A5C; font-weight: 700; font-size: 18px; text-decoration: none">For health professionals</a>
+        </div>
+        <div class="hh-in hh-in-fade" style="--d: 450ms; display: flex; align-items: center; gap: 14px"><img src="img/jo.jpg" alt="" style="width: 48px; height: 48px; border-radius: 999px; object-fit: cover; object-position: 50% 30%; flex: none; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1px #D6E0F2"><div style="line-height: 1.35"><div style="font-weight: 700; font-size: 17px">Run by Jo Vickery, registered nurse</div><div class="hh-num" style="font-size: 15px; color: #3B4A6B">From $220 · <span aria-hidden="true" style="color: #245FCC">★</span> 5.0 on Google</div></div></div>
+      </div>
+      <div class="hh-in hh-in-panel" style="--d: 150ms; position: relative; padding-left: 12px"><div style="position: relative"><div class="hh-pill"><div class="hh-in hh-in-sup" style="--d: 600ms"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F2A5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i>Couriered overnight</div></div><img class="hh-photo" src="img/hero.jpg" alt="A man smiling at a tablet at his kitchen table" style="width: 100%; aspect-ratio: 6 / 5; object-fit: cover; object-position: 45% 40%; border-radius: 32px; display: block"><div class="hh-float" style="position: absolute; left: -36px; bottom: 36px; width: 320px; background: #FFFFFF; border-radius: 20px; padding: 14px 18px 6px; box-sizing: border-box"><div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="position: relative; flex: none; width: 10px; height: 10px"><span class="hh-live-ring" style="position: absolute; inset: 0; border-radius: 999px; background: #245FCC"></span><span style="position: absolute; inset: 0; border-radius: 999px; background: #245FCC"></span></span><span style="font-size: 14px; font-weight: 600; color: #3B4A6B">Recording heart rhythm</span><span class="hh-num" style="margin-left: auto; font-size: 16px; font-weight: 700; color: #0F2A5C">72 bpm</span></div><svg class="hh-ecg" aria-hidden="true" viewBox="0 0 1200 120" preserveAspectRatio="none" style="width: 100%; height: 46px; display: block"><defs><linearGradient id="hhdhg"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.050" stop-color="#fff" stop-opacity="0"/><stop offset="0.050" stop-color="#fff" stop-opacity="0.22"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient><linearGradient id="hhdhh"><stop offset="0.965" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="hhdhm" maskUnits="userSpaceOnUse" x="0" y="-20" width="1200" height="160"><g transform="translate(-1200 0)"><animateTransform attributeName="transform" type="translate" from="-1200 0" to="0 0" dur="4.2s" begin="3.75s" repeatCount="indefinite"/><rect x="0" y="-20" width="1200" height="160" fill="url(#hhdhg)"/><rect x="1200" y="-20" width="1200" height="160" fill="url(#hhdhg)"/></g></mask><mask id="hhdhk" maskUnits="userSpaceOnUse" x="0" y="-20" width="1200" height="160"><g transform="translate(-1200 0)"><animateTransform attributeName="transform" type="translate" from="-1200 0" to="0 0" dur="4.2s" begin="3.75s" repeatCount="indefinite"/><rect x="0" y="-20" width="1200" height="160" fill="url(#hhdhh)"/><rect x="1200" y="-20" width="1200" height="160" fill="url(#hhdhh)"/></g></mask><mask id="hhdhr" maskUnits="userSpaceOnUse" x="0" y="-20" width="1200" height="160"><rect x="0" y="-20" width="0" height="160" fill="#fff"><animate attributeName="width" from="0" to="1200" dur="3.0s" begin="0.65s" fill="freeze"/></rect></mask></defs><path class="hh-ecg-static" d="M0 72 H34 Q49 52 64 72 H80 L86 78 L96 12 L106 100 L113 72 H132 Q156 44 180 72 H240 H274 Q289 52 304 72 H320 L326 78 L336 16 L346 100 L353 72 H372 Q396 44 420 72 H480 H514 Q529 52 544 72 H560 L566 78 L576 10 L586 100 L593 72 H612 Q636 44 660 72 H720 H754 Q769 52 784 72 H800 L806 78 L816 14 L826 100 L833 72 H852 Q876 44 900 72 H960 H994 Q1009 52 1024 72 H1040 L1046 78 L1056 13 L1066 100 L1073 72 H1092 Q1116 44 1140 72 H1200" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#245FCC" stroke-width="7"></path><g class="hh-ecg-live" mask="url(#hhdhr)"><animate attributeName="opacity" from="1" to="0" dur="0.6s" begin="3.75s" fill="freeze"/><path d="M0 72 H34 Q49 52 64 72 H80 L86 78 L96 12 L106 100 L113 72 H132 Q156 44 180 72 H240 H274 Q289 52 304 72 H320 L326 78 L336 16 L346 100 L353 72 H372 Q396 44 420 72 H480 H514 Q529 52 544 72 H560 L566 78 L576 10 L586 100 L593 72 H612 Q636 44 660 72 H720 H754 Q769 52 784 72 H800 L806 78 L816 14 L826 100 L833 72 H852 Q876 44 900 72 H960 H994 Q1009 52 1024 72 H1040 L1046 78 L1056 13 L1066 100 L1073 72 H1092 Q1116 44 1140 72 H1200" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#245FCC" stroke-width="7"></path></g><g class="hh-ecg-live" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.6s" begin="3.75s" fill="freeze"/><path d="M0 72 H34 Q49 52 64 72 H80 L86 78 L96 12 L106 100 L113 72 H132 Q156 44 180 72 H240 H274 Q289 52 304 72 H320 L326 78 L336 16 L346 100 L353 72 H372 Q396 44 420 72 H480 H514 Q529 52 544 72 H560 L566 78 L576 10 L586 100 L593 72 H612 Q636 44 660 72 H720 H754 Q769 52 784 72 H800 L806 78 L816 14 L826 100 L833 72 H852 Q876 44 900 72 H960 H994 Q1009 52 1024 72 H1040 L1046 78 L1056 13 L1066 100 L1073 72 H1092 Q1116 44 1140 72 H1200" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#245FCC" stroke-width="7" mask="url(#hhdhm)"></path><path d="M0 72 H34 Q49 52 64 72 H80 L86 78 L96 12 L106 100 L113 72 H132 Q156 44 180 72 H240 H274 Q289 52 304 72 H320 L326 78 L336 16 L346 100 L353 72 H372 Q396 44 420 72 H480 H514 Q529 52 544 72 H560 L566 78 L576 10 L586 100 L593 72 H612 Q636 44 660 72 H720 H754 Q769 52 784 72 H800 L806 78 L816 14 L826 100 L833 72 H852 Q876 44 900 72 H960 H994 Q1009 52 1024 72 H1040 L1046 78 L1056 13 L1066 100 L1073 72 H1092 Q1116 44 1140 72 H1200" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#0F2A5C" stroke-width="7" mask="url(#hhdhk)"></path></g></svg></div></div></div>
+    </div>
+  </section>
+
+  <section aria-label="Why Hire Health" style="border-bottom: 1px solid #E3EAF6">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 36px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 28px">
+      <div style="display: flex; gap: 16px; align-items: flex-start"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#245FCC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5"></path><path d="M8 14h2l1.5-3 2 5 1.5-2h1"></path></svg><div><div style="font-weight: 700; font-size: 18px; line-height: 1.3">Results go to your GP</div><div style="font-size: 16px; color: #3B4A6B; line-height: 1.5">Your doctor reads the report</div></div></div>
+      <div style="display: flex; gap: 16px; align-items: flex-start"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#245FCC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M2 6h11v10H2z"></path><path d="M13 9h4l4 4v3h-8"></path><circle cx="6" cy="17.5" r="1.8"></circle><circle cx="17" cy="17.5" r="1.8"></circle></svg><div><div style="font-weight: 700; font-size: 18px; line-height: 1.3">1 to 2 working days</div><div style="font-size: 16px; color: #3B4A6B; line-height: 1.5">Couriered overnight</div></div></div>
+      <div style="display: flex; gap: 16px; align-items: flex-start"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#245FCC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="2.5" y="5" width="19" height="14" rx="2"></rect><path d="M2.5 10h19"></path><path d="M6 15h4"></path></svg><div><div style="font-weight: 700; font-size: 18px; line-height: 1.3">Community Services Card rates</div><div style="font-size: 16px; color: #3B4A6B; line-height: 1.5">About half price</div></div></div>
+      <div style="display: flex; gap: 16px; align-items: flex-start"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#245FCC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg><div><div style="font-weight: 700; font-size: 18px; line-height: 1.3">Run by a registered nurse</div><div style="font-size: 16px; color: #3B4A6B; line-height: 1.5">Talk to a real person</div></div></div>
+    </div>
+  </section>
+
+  <section class="hh-msec" style="background: #E6EDFA">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 96px 40px; display: flex; flex-direction: column; gap: 44px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
+        <div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
+          <h2 style="margin: 0; font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 46px; line-height: 1.05">Choose your monitor</h2>
+          <p style="margin: 0; font-size: 19px; color: #3B4A6B">Both come with everything you need, including a prepaid return bag.</p>
+        </div>
+        <a class="hh-arrow" href="monitors.html" style="font-weight: 700; font-size: 17px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px">Not sure which one? Help me choose<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a>
+      </div>
+      <div class="hh-mstack" style="position: relative; padding-bottom: 12vh"><div class="hh-mcard" style="position: sticky; top: 112px; border-radius: 36px; background: #FFFFFF; padding: 22px; box-shadow: 0 -10px 40px -24px rgba(15,42,92,.35); margin-bottom: 48px"><div style="display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; height: 580px"><div style="display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 40px 56px"><span style="font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #3B4A6B">Heart rhythm test</span><h3 style="margin: 0; font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 68px; line-height: 0.98; letter-spacing: -0.02em; color: #245FCC; padding-top: 4px">Holter monitor</h3><p style="margin: 0; font-size: 20px; line-height: 1.5; color: #0F2A5C; max-width: 480px">Records your heart rhythm for 24 to 100 hours while you go about your day. Detailed report sent to you and your GP.</p><div style="margin-top: 14px"><div class="hh-num" style="font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.1; color: #0F2A5C">From $275</div><div style="font-size: 14px; color: #3B4A6B">From $137 with a Community Services Card</div></div><div style="margin-top: 4px"><a class="hh-btn hh-lime" href="holter.html" style="display: inline-flex; align-items: center; height: 56px; padding: 0 26px; border-radius: 999px; background: #C8F169; color: #0F2A5C; font-weight: 700; font-size: 17px; text-decoration: none">Hire a Holter monitor<svg class="hh-card-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 10px; flex: none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a></div><div style="font-size: 13px; margin-top: -4px; color: #3B4A6B">+ $100 refundable deposit</div></div><div class="hh-mimg" style="border-radius: 24px; overflow: hidden; background: #FFFFFF; height: 100%"><img src="img/holter.jpg" alt="Holter patch worn on the chest" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block"></div></div></div><div class="hh-mcard" style="position: sticky; top: 112px; border-radius: 36px; background: #FFFFFF; padding: 22px; box-shadow: 0 -10px 40px -24px rgba(15,42,92,.35); margin-bottom: 48px"><div style="display: grid; grid-template-columns: 1fr 1.05fr; gap: 24px; height: 580px"><div class="hh-mimg" style="border-radius: 24px; overflow: hidden; background: #FFFFFF; height: 100%"><img src="img/abpm.jpg" alt="24-hour blood pressure monitor worn on the upper arm" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block"></div><div style="display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 40px 56px"><span style="font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #3B4A6B">Blood pressure test</span><h3 style="margin: 0; font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 68px; line-height: 0.98; letter-spacing: -0.02em; color: #245FCC; padding-top: 4px">24-hour blood pressure monitor</h3><p style="margin: 0; font-size: 20px; line-height: 1.5; color: #0F2A5C; max-width: 480px">Checks your blood pressure every 30 minutes by day and every hour at night. Detailed report sent to you and your GP.</p><div style="margin-top: 14px"><div class="hh-num" style="font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.1; color: #0F2A5C">$220</div><div style="font-size: 14px; color: #3B4A6B">$110 with a Community Services Card</div></div><div style="margin-top: 4px"><a class="hh-btn hh-lime" href="blood-pressure.html" style="display: inline-flex; align-items: center; height: 56px; padding: 0 26px; border-radius: 999px; background: #C8F169; color: #0F2A5C; font-weight: 700; font-size: 17px; text-decoration: none">Hire a blood pressure monitor<svg class="hh-card-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 10px; flex: none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a></div><div style="font-size: 13px; margin-top: -4px; color: #3B4A6B">+ $100 refundable deposit</div></div></div></div></div>
+    </div>
+  </section>
+
+  <section style="background: #F2F6FD; overflow-x: clip">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 96px 40px; display: flex; flex-direction: column; gap: 40px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
+        <h2 style="margin: 0; font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 46px; line-height: 1.05"><span lang="mi" style="display: block; font-family: Figtree, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #3B4A6B; margin-bottom: 14px">Te tukanga</span>How it works</h2>
+        <a class="hh-arrow" href="how-it-works.html" style="font-weight: 700; font-size: 17px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px">The full guide<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a>
+      </div>
+      <div class="hh-hiw" data-hiw><svg class="hh-strip" aria-hidden="true"><defs><clipPath id="hhStripClip"><rect x="0" y="-80" width="0" height="240"/></clipPath></defs><g clip-path="url(#hhStripClip)"><path class="hh-strip-base"/><path class="hh-strip-glow" pathLength="1"/></g><circle class="hh-strip-halo" r="13"/><circle class="hh-strip-head" r="5.5"/></svg><ol class="hh-steps"><li class="hh-step"><span class="hh-node" aria-hidden="true">1</span><div class="hh-step-card"><div class="hh-step-ico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#245FCC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 3v2h6V3"></path><path d="M9 12l2 2 4-4"></path></svg></div><span class="hh-step-num">Step 1</span><h3>Order online or through your GP</h3><p>Pick your monitor and how long you need it.</p></div></li><li class="hh-step"><span class="hh-node" aria-hidden="true">2</span><div class="hh-step-card"><div class="hh-step-ico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#245FCC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"></path><path d="M3 7.5l9 4.5 9-4.5"></path><path d="M12 12v9"></path></svg></div><span class="hh-step-num">Step 2</span><h3>We courier it to you</h3><p>With a step-by-step set-up guide. Help is a phone call away.</p></div></li><li class="hh-step"><span class="hh-node" aria-hidden="true">3</span><div class="hh-step-card"><div class="hh-step-ico"><svg aria-hidden="true" width="28" height="28" viewBox="0 -2 100 96" fill="none" stroke="#245FCC" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 88 C22 68 4 52 4 31 C4 16 15 5 29 5 C38 5 45 10 50 18 C55 10 62 5 71 5 C85 5 96 16 96 31 C96 52 78 68 50 88 Z"></path><path d="M9 47 H29 L33 41 L37 47 H41 L46.5 25 L53 69 L58 39 L61.5 47 H91"></path></svg></div><span class="hh-step-num">Step 3</span><h3>Wear it through your normal day</h3><p>Note any symptoms as they happen, in the app or the paper diary.</p></div></li><li class="hh-step"><span class="hh-node is-last" aria-hidden="true">4</span><div class="hh-step-card"><div class="hh-step-ico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#245FCC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17V6a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2"></path><path d="M15 17H9"></path><path d="M19 17h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4a1 1 0 0 0-.8-.4H14"></path><circle cx="17" cy="17" r="2"></circle><circle cx="7" cy="17" r="2"></circle></svg></div><span class="hh-step-num">Step 4</span><h3>Send it back</h3><p>A detailed report goes to your GP. Your deposit is refunded.</p></div></li></ol></div>
+      <div style="margin-top: 16px; border-radius: 32px; background: #FFFFFF; padding: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px; align-items: center"><div style="display: flex; flex-direction: column; gap: 16px"><h3 style="margin: 0; font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 32px; line-height: 1.1">The report your GP gets</h3><p style="margin: 0; color: #3B4A6B">A clear, detailed report your doctor can act on, sent straight to your practice.</p><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #D6E0F2; padding-top: 16px"><li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex: none; width: 10px; height: 10px; margin-top: 9px; border-radius: 999px; background: #245FCC"></span><span><b>Holter:</b> your heart rate and rhythm for every hour you wear it.</span></li><li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex: none; width: 10px; height: 10px; margin-top: 9px; border-radius: 999px; background: #245FCC"></span><span><b>Blood pressure:</b> day and night averages, the overnight dip and every reading.</span></li><li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex: none; width: 10px; height: 10px; margin-top: 9px; border-radius: 999px; background: #C8F169; box-shadow: 0 0 0 1px #0F2A5C"></span><span>We collect and send the data. Your GP reads it and decides what happens next.</span></li></ul></div><figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div class="hh-stack-panel" style="border-radius: 24px; background: #245FCC; padding: 40px 16px 18px"><div class="hh-stack-wrap"><div class="hh-stack" data-report-stack style="--pose-front: rotate(-1.5deg); --pose-back: translate(32px, -24px) rotate(6deg) scale(0.97); --pose-hover: translate(48px, -36px) rotate(9deg) scale(0.97)"><div role="figure" data-report="bp" data-live-bp aria-label="Sample live blood pressure view" style="position: relative; border-radius: 18px; background: #FFFFFF; padding: 22px; display: flex; flex-direction: column; gap: 18px"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.15; color: #0F2A5C; padding-top: 2px">Blood pressure</span><span class="hh-num" style="font-size: 14px; color: #3B4A6B">Sample patient · last 6 hours</span></div><span style="flex: none; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; background: #C8F169; color: #0F2A5C; font-size: 13px; font-weight: 700; padding: 5px 12px"><span aria-hidden="true" style="position: relative; display: inline-block; width: 8px; height: 8px"><span class="hh-live-ring" style="position: absolute; inset: 0; border-radius: 999px; background: #0F2A5C"></span><span style="position: absolute; inset: 0; border-radius: 999px; background: #0F2A5C"></span></span>Live sample</span></div><div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px"><div data-bp-tile="latest" style="position: relative; overflow: hidden; border-radius: 14px; background: #F2F6FD; padding: 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600; color: #3B4A6B; line-height: 1.3">Latest reading</span><span data-bp-val class="hh-num" style="font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.1; color: #0F2A5C; padding-top: 2px">128/82</span><span data-bp-sub class="hh-num" style="font-size: 13px; color: #3B4A6B; line-height: 1.3">mmHg · just now</span><span data-bp-cuff aria-hidden="true" style="position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: #245FCC; transform-origin: left; transform: scaleX(0)"></span></div><div data-bp-tile="pulse" style="position: relative; overflow: hidden; border-radius: 14px; background: #F2F6FD; padding: 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600; color: #3B4A6B; line-height: 1.3">Pulse</span><span data-bp-val class="hh-num" style="font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.1; color: #0F2A5C; padding-top: 2px">72</span><span data-bp-sub class="hh-num" style="font-size: 13px; color: #3B4A6B; line-height: 1.3">beats a minute</span></div><div data-bp-tile="count" style="position: relative; overflow: hidden; border-radius: 14px; background: #F2F6FD; padding: 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600; color: #3B4A6B; line-height: 1.3">Readings today</span><span data-bp-val class="hh-num" style="font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.1; color: #0F2A5C; padding-top: 2px">41</span><span data-bp-sub class="hh-num" style="font-size: 13px; color: #3B4A6B; line-height: 1.3">every 30 minutes</span></div></div><div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; gap: 16px; font-size: 13px; font-weight: 600; color: #3B4A6B"><span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 14px; height: 3px; border-radius: 2px; background: #245FCC"></span>Systolic</span><span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 14px; height: 3px; border-radius: 2px; background: #7FA3E8"></span>Diastolic</span></div><svg data-bp-chart data-w="480" data-h="196" data-pl="34" data-pr="14" data-pt="10" data-pb="24" role="img" aria-label="Sample live chart of systolic and diastolic blood pressure, latest reading highlighted" viewBox="0 0 480 196" style="width: 100%; height: auto; display: block; font-family: Figtree, sans-serif"><defs><clipPath id="hhdbc"><rect x="28" y="0" width="444" height="196"/></clipPath></defs><line x1="34" x2="466" y1="172.0" y2="172.0" stroke="#E3EAF6" stroke-width="1"/><text x="26" y="175.8" text-anchor="end" font-size="11" fill="#3B4A6B" style="font-variant-numeric: tabular-nums">60</text><line x1="34" x2="466" y1="118.0" y2="118.0" stroke="#E3EAF6" stroke-width="1"/><text x="26" y="121.9" text-anchor="end" font-size="11" fill="#3B4A6B" style="font-variant-numeric: tabular-nums">90</text><line x1="34" x2="466" y1="64.0" y2="64.0" stroke="#E3EAF6" stroke-width="1"/><text x="26" y="67.8" text-anchor="end" font-size="11" fill="#3B4A6B" style="font-variant-numeric: tabular-nums">120</text><line x1="34" x2="466" y1="10.0" y2="10.0" stroke="#E3EAF6" stroke-width="1"/><text x="26" y="13.8" text-anchor="end" font-size="11" fill="#3B4A6B" style="font-variant-numeric: tabular-nums">150</text><text x="34.0" y="190" text-anchor="start" font-size="11" fill="#3B4A6B">6 hours ago</text><text x="178.0" y="190" text-anchor="middle" font-size="11" fill="#3B4A6B">4 hours</text><text x="322.0" y="190" text-anchor="middle" font-size="11" fill="#3B4A6B">2 hours</text><text x="466.0" y="190" text-anchor="end" font-size="11" fill="#3B4A6B" font-weight="700">Now</text><g clip-path="url(#hhdbc)"><g data-bp-plot><polyline data-bp-line="sys" data-chart pathLength="100" style="--ld: 250ms" points="34.0,56.8 52.8,51.4 71.6,44.2 90.3,47.8 109.1,40.6 127.9,46.0 146.7,49.6 165.5,53.2 184.3,47.8 203.0,42.4 221.8,46.0 240.6,51.4 259.4,55.0 278.2,49.6 297.0,44.2 315.7,47.8 334.5,53.2 353.3,56.8 372.1,51.4 390.9,46.0 409.7,49.6 428.4,55.0 447.2,51.4 466.0,49.6" fill="none" stroke="#245FCC" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><g data-bp-dots="sys" data-dot><circle cx="34.0" cy="56.8" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="52.8" cy="51.4" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="71.6" cy="44.2" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="90.3" cy="47.8" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="109.1" cy="40.6" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="127.9" cy="46.0" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="146.7" cy="49.6" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="165.5" cy="53.2" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="184.3" cy="47.8" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="203.0" cy="42.4" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="221.8" cy="46.0" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="240.6" cy="51.4" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="259.4" cy="55.0" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="278.2" cy="49.6" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="297.0" cy="44.2" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="315.7" cy="47.8" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="334.5" cy="53.2" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="353.3" cy="56.8" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="372.1" cy="51.4" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="390.9" cy="46.0" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="409.7" cy="49.6" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="428.4" cy="55.0" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="447.2" cy="51.4" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/><circle cx="466.0" cy="49.6" r="2.6" fill="#FFFFFF" stroke="#245FCC" stroke-width="1.6"/></g><polyline data-bp-line="dia" data-chart pathLength="100" style="--ld: 370ms" points="34.0,137.8 52.8,134.2 71.6,128.8 90.3,132.4 109.1,127.0 127.9,130.6 146.7,134.2 165.5,136.0 184.3,132.4 203.0,128.8 221.8,130.6 240.6,134.2 259.4,136.0 278.2,132.4 297.0,128.8 315.7,132.4 334.5,136.0 353.3,137.8 372.1,134.2 390.9,130.6 409.7,132.4 428.4,136.0 447.2,134.2 466.0,132.4" fill="none" stroke="#7FA3E8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><g data-bp-dots="dia" data-dot><circle cx="34.0" cy="137.8" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="52.8" cy="134.2" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="71.6" cy="128.8" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="90.3" cy="132.4" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="109.1" cy="127.0" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="127.9" cy="130.6" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="146.7" cy="134.2" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="165.5" cy="136.0" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="184.3" cy="132.4" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="203.0" cy="128.8" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="221.8" cy="130.6" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="240.6" cy="134.2" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="259.4" cy="136.0" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="278.2" cy="132.4" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="297.0" cy="128.8" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="315.7" cy="132.4" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="334.5" cy="136.0" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="353.3" cy="137.8" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="372.1" cy="134.2" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="390.9" cy="130.6" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="409.7" cy="132.4" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="428.4" cy="136.0" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="447.2" cy="134.2" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/><circle cx="466.0" cy="132.4" r="2.6" fill="#FFFFFF" stroke="#7FA3E8" stroke-width="1.6"/></g></g></g><g data-bp-now="sys" data-dot transform="translate(466.0 49.6)"><circle class="hh-ring" r="4" fill="none" stroke="#245FCC" stroke-width="2"><animate attributeName="r" values="4;13" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="1.8s" repeatCount="indefinite"/></circle><circle r="4.5" fill="#245FCC" stroke="#FFFFFF" stroke-width="2"/></g><g data-bp-now="dia" data-dot transform="translate(466.0 132.4)"><circle class="hh-ring" r="4" fill="none" stroke="#7FA3E8" stroke-width="2"><animate attributeName="r" values="4;13" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="1.8s" repeatCount="indefinite"/></circle><circle r="4.5" fill="#7FA3E8" stroke="#FFFFFF" stroke-width="2"/></g></svg></div></div><div role="figure" data-report="holter" class="is-back" data-live-hr aria-label="Sample live Holter view" style="position: relative; border-radius: 18px; background: #FFFFFF; padding: 22px; display: flex; flex-direction: column; gap: 18px"><div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.15; color: #0F2A5C; padding-top: 2px">Heart rhythm</span><span class="hh-num" style="font-size: 14px; color: #3B4A6B">Sample patient · Holter monitor</span></div><span style="flex: none; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; background: #C8F169; color: #0F2A5C; font-size: 13px; font-weight: 700; padding: 5px 12px"><span aria-hidden="true" style="position: relative; display: inline-block; width: 8px; height: 8px"><span class="hh-live-ring" style="position: absolute; inset: 0; border-radius: 999px; background: #0F2A5C"></span><span style="position: absolute; inset: 0; border-radius: 999px; background: #0F2A5C"></span></span>Live sample</span></div><div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px"><div data-hr-tile="rate" style="border-radius: 14px; background: #F2F6FD; padding: 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600; color: #3B4A6B; line-height: 1.3">Heart rate</span><span data-hr-val class="hh-num" style="font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.1; color: #0F2A5C; padding-top: 2px; white-space: nowrap">72</span><span class="hh-num" style="font-size: 13px; color: #3B4A6B; line-height: 1.3">beats a minute</span></div><div data-hr-tile="time" style="border-radius: 14px; background: #F2F6FD; padding: 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600; color: #3B4A6B; line-height: 1.3">Recorded so far</span><span data-hr-val class="hh-num" style="font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.1; color: #0F2A5C; padding-top: 2px; white-space: nowrap">18 h 24 m</span><span class="hh-num" style="font-size: 13px; color: #3B4A6B; line-height: 1.3">of 48 hours</span></div><div data-hr-tile="events" style="border-radius: 14px; background: #F2F6FD; padding: 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600; color: #3B4A6B; line-height: 1.3">Events marked</span><span data-hr-val class="hh-num" style="font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.1; color: #0F2A5C; padding-top: 2px; white-space: nowrap">2</span><span class="hh-num" style="font-size: 13px; color: #3B4A6B; line-height: 1.3">button presses</span></div></div><div style="position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #DCE6F7; background-color: #FAFCFF; background-image: linear-gradient(#C2D4F4 1px, transparent 1px), linear-gradient(90deg, #C2D4F4 1px, transparent 1px), linear-gradient(#E8EFFA 1px, transparent 1px), linear-gradient(90deg, #E8EFFA 1px, transparent 1px); background-size: 50px 50px, 50px 50px, 10px 10px, 10px 10px; background-position: -1px -1px"><span style="position: absolute; left: 10px; top: 6px; font-size: 11px; font-weight: 700; color: #3B4A6B">Lead II</span><span class="hh-num" style="position: absolute; right: 10px; top: 6px; font-size: 11px; color: #3B4A6B">25 mm/s</span><div style="padding: 18px 0 6px"><svg class="hh-ecg" aria-hidden="true" viewBox="0 0 1200 120" preserveAspectRatio="none" style="width: 100%; height: 96px; display: block"><defs><linearGradient id="hhdoeg"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.050" stop-color="#fff" stop-opacity="0"/><stop offset="0.050" stop-color="#fff" stop-opacity="0.22"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient><linearGradient id="hhdoeh"><stop offset="0.965" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="hhdoem" maskUnits="userSpaceOnUse" x="0" y="-20" width="1200" height="160"><g transform="translate(-1200 0)"><animateTransform attributeName="transform" type="translate" from="-1200 0" to="0 0" dur="4.2s" begin="3.5s" repeatCount="indefinite"/><rect x="0" y="-20" width="1200" height="160" fill="url(#hhdoeg)"/><rect x="1200" y="-20" width="1200" height="160" fill="url(#hhdoeg)"/></g></mask><mask id="hhdoek" maskUnits="userSpaceOnUse" x="0" y="-20" width="1200" height="160"><g transform="translate(-1200 0)"><animateTransform attributeName="transform" type="translate" from="-1200 0" to="0 0" dur="4.2s" begin="3.5s" repeatCount="indefinite"/><rect x="0" y="-20" width="1200" height="160" fill="url(#hhdoeh)"/><rect x="1200" y="-20" width="1200" height="160" fill="url(#hhdoeh)"/></g></mask><mask id="hhdoer" maskUnits="userSpaceOnUse" x="0" y="-20" width="1200" height="160"><rect x="0" y="-20" width="0" height="160" fill="#fff"><animate attributeName="width" from="0" to="1200" dur="3.0s" begin="0.4s" fill="freeze"/></rect></mask></defs><path class="hh-ecg-static" d="M0 72 H34 Q49 52 64 72 H80 L86 78 L96 12 L106 100 L113 72 H132 Q156 44 180 72 H240 H274 Q289 52 304 72 H320 L326 78 L336 16 L346 100 L353 72 H372 Q396 44 420 72 H480 H514 Q529 52 544 72 H560 L566 78 L576 10 L586 100 L593 72 H612 Q636 44 660 72 H720 H754 Q769 52 784 72 H800 L806 78 L816 14 L826 100 L833 72 H852 Q876 44 900 72 H960 H994 Q1009 52 1024 72 H1040 L1046 78 L1056 13 L1066 100 L1073 72 H1092 Q1116 44 1140 72 H1200" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#0F2A5C" stroke-width="4"></path><g class="hh-ecg-live" mask="url(#hhdoer)"><animate attributeName="opacity" from="1" to="0" dur="0.6s" begin="3.5s" fill="freeze"/><path d="M0 72 H34 Q49 52 64 72 H80 L86 78 L96 12 L106 100 L113 72 H132 Q156 44 180 72 H240 H274 Q289 52 304 72 H320 L326 78 L336 16 L346 100 L353 72 H372 Q396 44 420 72 H480 H514 Q529 52 544 72 H560 L566 78 L576 10 L586 100 L593 72 H612 Q636 44 660 72 H720 H754 Q769 52 784 72 H800 L806 78 L816 14 L826 100 L833 72 H852 Q876 44 900 72 H960 H994 Q1009 52 1024 72 H1040 L1046 78 L1056 13 L1066 100 L1073 72 H1092 Q1116 44 1140 72 H1200" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#0F2A5C" stroke-width="4"></path></g><g class="hh-ecg-live" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.6s" begin="3.5s" fill="freeze"/><path d="M0 72 H34 Q49 52 64 72 H80 L86 78 L96 12 L106 100 L113 72 H132 Q156 44 180 72 H240 H274 Q289 52 304 72 H320 L326 78 L336 16 L346 100 L353 72 H372 Q396 44 420 72 H480 H514 Q529 52 544 72 H560 L566 78 L576 10 L586 100 L593 72 H612 Q636 44 660 72 H720 H754 Q769 52 784 72 H800 L806 78 L816 14 L826 100 L833 72 H852 Q876 44 900 72 H960 H994 Q1009 52 1024 72 H1040 L1046 78 L1056 13 L1066 100 L1073 72 H1092 Q1116 44 1140 72 H1200" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#0F2A5C" stroke-width="4" mask="url(#hhdoem)"></path><path d="M0 72 H34 Q49 52 64 72 H80 L86 78 L96 12 L106 100 L113 72 H132 Q156 44 180 72 H240 H274 Q289 52 304 72 H320 L326 78 L336 16 L346 100 L353 72 H372 Q396 44 420 72 H480 H514 Q529 52 544 72 H560 L566 78 L576 10 L586 100 L593 72 H612 Q636 44 660 72 H720 H754 Q769 52 784 72 H800 L806 78 L816 14 L826 100 L833 72 H852 Q876 44 900 72 H960 H994 Q1009 52 1024 72 H1040 L1046 78 L1056 13 L1066 100 L1073 72 H1092 Q1116 44 1140 72 H1200" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#3871DC" stroke-width="5" mask="url(#hhdoek)"></path></g></svg></div></div><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: #3B4A6B">Heart rate today</span><svg role="img" aria-label="Sample chart of heart rate over the day, lower overnight" viewBox="0 0 480 128" style="width: 100%; height: auto; display: block; font-family: Figtree, sans-serif"><line x1="34" x2="466" y1="84.8" y2="84.8" stroke="#E3EAF6" stroke-width="1"/><text x="26" y="88.7" text-anchor="end" font-size="11" fill="#3B4A6B" style="font-variant-numeric: tabular-nums">60</text><line x1="34" x2="466" y1="46.4" y2="46.4" stroke="#E3EAF6" stroke-width="1"/><text x="26" y="50.3" text-anchor="end" font-size="11" fill="#3B4A6B" style="font-variant-numeric: tabular-nums">80</text><line x1="34" x2="466" y1="8.0" y2="8.0" stroke="#E3EAF6" stroke-width="1"/><text x="26" y="11.8" text-anchor="end" font-size="11" fill="#3B4A6B" style="font-variant-numeric: tabular-nums">100</text><text x="34.0" y="122" text-anchor="start" font-size="11" fill="#3B4A6B">6 am</text><text x="178.0" y="122" text-anchor="middle" font-size="11" fill="#3B4A6B">12 pm</text><text x="322.0" y="122" text-anchor="middle" font-size="11" fill="#3B4A6B">6 pm</text><text x="466.0" y="122" text-anchor="end" font-size="11" fill="#3B4A6B" font-weight="700">Now</text><path d="M34.0 104.0 L34.0 57.9 L52.8 50.2 L71.6 42.6 L90.3 31.0 L109.1 36.8 L127.9 46.4 L146.7 52.2 L165.5 40.6 L184.3 27.2 L203.0 34.9 L221.8 48.3 L240.6 54.1 L259.4 44.5 L278.2 38.7 L297.0 50.2 L315.7 61.8 L334.5 73.3 L353.3 82.9 L372.1 88.6 L390.9 90.6 L409.7 86.7 L428.4 79.0 L447.2 65.6 L466.0 61.8 L466.0 104.0 Z" fill="#245FCC" opacity="0.08"/><polyline data-chart pathLength="100" style="--ld: 250ms" points="34.0,57.9 52.8,50.2 71.6,42.6 90.3,31.0 109.1,36.8 127.9,46.4 146.7,52.2 165.5,40.6 184.3,27.2 203.0,34.9 221.8,48.3 240.6,54.1 259.4,44.5 278.2,38.7 297.0,50.2 315.7,61.8 334.5,73.3 353.3,82.9 372.1,88.6 390.9,90.6 409.7,86.7 428.4,79.0 447.2,65.6 466.0,61.8" fill="none" stroke="#245FCC" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><g data-dot transform="translate(466.0 61.8)"><circle class="hh-ring" r="4" fill="none" stroke="#245FCC" stroke-width="2"><animate attributeName="r" values="4;13" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="1.8s" repeatCount="indefinite"/></circle><circle r="4.5" fill="#245FCC" stroke="#FFFFFF" stroke-width="2"/></g></svg></div></div></div><div class="hh-stack-nav" role="group" aria-label="Choose a sample report" style="display: flex; justify-content: center; gap: 8px; margin-top: 22px"><button type="button" data-show="bp" aria-pressed="true" class="hh-stack-btn" style="height: 38px; padding: 0 16px; border-radius: 999px; font: 700 14px Figtree, sans-serif; cursor: pointer">Blood pressure</button><button type="button" data-show="holter" aria-pressed="false" class="hh-stack-btn" style="height: 38px; padding: 0 16px; border-radius: 999px; font: 700 14px Figtree, sans-serif; cursor: pointer">Heart rhythm</button></div></div></div><figcaption style="font-size: 14px; color: #3B4A6B">Live samples of what each monitor records. Your GP gets the full report.</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section>
+    <div style="max-width: 1280px; margin: 0 auto; padding: 96px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr)); gap: 64px; align-items: center">
+      <div class="hh-jo hh-jo-r"><img class="hh-jo-img" data-par="0.05" src="img/gp.jpg" alt="A female doctor talking with an older patient"><a class="hh-jo-card hh-arrow" href="tel:0212990665" data-par="0.12"><span class="hh-jo-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F2A5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><span class="hh-jo-sub">Need to find out more</span><span class="hh-jo-link">Call us 021 299 0665<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></span></a></div>
+      <div style="display: flex; flex-direction: column; gap: 22px">
+        <h2 style="margin: 0; font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 46px; line-height: 1.05">Referred by your GP?</h2>
+        <p style="margin: 0; font-size: 21px; line-height: 1.5; font-weight: 600">Has your doctor asked for a heart or blood pressure test?</p>
+        <p style="margin: 0; color: #3B4A6B">You can do it at home with us, often much sooner than a public hospital wait and much cheaper than a private clinic. We send the report straight back to your practice.</p>
+        <div style="display: flex; flex-direction: column; border-top: 1px solid #D6E0F2">
+          <div style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #D6E0F2"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#245FCC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M6.6 8h10.8a1 1 0 0 1 1 .92l.86 10.9A1.1 1.1 0 0 1 18.16 21H5.84a1.1 1.1 0 0 1-1.1-1.18l.86-10.9a1 1 0 0 1 1-.92z"></path><path d="M9 11V7a3 3 0 0 1 6 0v4"></path></svg><div><div style="font-weight: 700">Book it yourself</div><div style="font-size: 16px; color: #3B4A6B; line-height: 1.5">Order online and we'll send the report to your GP.</div></div></div>
+          <div style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #D6E0F2"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#245FCC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg><div><div style="font-weight: 700">Your practice referred you to us</div><div style="font-size: 16px; color: #3B4A6B; line-height: 1.5">Watch your inbox for an email from us with a link to pay.</div></div></div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding-top: 4px">
+          <a class="hh-btn hh-lime" href="referred.html" style="display: inline-flex; align-items: center; height: 58px; padding: 0 30px; border-radius: 999px; background: #C8F169; color: #0F2A5C; font-weight: 700; font-size: 18px; text-decoration: none">Start here</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #F2F6FD">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 96px 40px; display: flex; flex-direction: column; gap: 40px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 46px; line-height: 1.05"><span lang="mi" style="display: block; font-family: Figtree, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #3B4A6B; margin-bottom: 14px">Ngā kōrero</span>What patients say</h2>
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600"><span aria-hidden="true" style="color: #245FCC; letter-spacing: 2px; font-size: 20px">★★★★★</span>5.0 from 5 Google reviews</div>
+        </div>
+        <a class="hh-arrow" href="#" style="font-weight: 700; font-size: 17px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px">Read all reviews on Google<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a>
+      </div>
+      <div class="hh-rv-grid"><figure class="hh-rv hh-rv-feat"><div class="hh-rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Wonderful. Helped me see what was or wasn't my heart, gave me information to take to my doctor that couldn't be seen on a normal ecg with set up time and missed by a 24 hour holtor monitor because it didn't happen that day. App was easy to use as is the device. I had the 6 lead to make sure I caught everything like a normal ecg, and it took one button press to start the recording once held in place. Highly recommend if your experiencing heart symptoms but they keep being missed via normal means.</blockquote><figcaption><span class="hh-rv-av" aria-hidden="true" style="background: #0F2A5C; color: #FFFFFF">L</span><span><span class="hh-rv-name">Luna S.</span><span class="hh-rv-meta">Google review · February 2025</span></span></figcaption></figure><figure class="hh-rv"><div class="hh-rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>The device was amazing. So easy to take with you and use. The instructions are full and clear, and of course there is a lot more on the app, which also works very well. Easy to receive and return in the post. All sorted for you!</blockquote><figcaption><span class="hh-rv-av" aria-hidden="true" style="background: #245FCC; color: #FFFFFF">J</span><span><span class="hh-rv-name">Jim D.</span><span class="hh-rv-meta">Google review · March 2025</span></span></figcaption></figure><figure class="hh-rv"><div class="hh-rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Excellent in all aspects, the advice, communication, ease of organizing the Holter Monitor, availability, empathy. Thank you Jo.</blockquote><figcaption><span class="hh-rv-av" aria-hidden="true" style="background: #C8F169; color: #0F2A5C">K</span><span><span class="hh-rv-name">Kellie M.</span><span class="hh-rv-meta">Google review · October 2026</span></span></figcaption></figure><figure class="hh-rv"><div class="hh-rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Such a great service. It was easy to hire the holter, get it delivered and use it. I was a bit nervous at first, but Jo was quick to respond, explained everything I needed to know and was a delight to deal with. Thanks for all your help, Jo!</blockquote><figcaption><span class="hh-rv-av" aria-hidden="true" style="background: #C2D4F4; color: #0F2A5C">H</span><span><span class="hh-rv-name">Hayden J.</span><span class="hh-rv-meta">Google review · November 2026</span></span></figcaption></figure><figure class="hh-rv"><div class="hh-rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Easy to use the Ap is really good user friendly as well</blockquote><figcaption><span class="hh-rv-av" aria-hidden="true" style="background: #3871DC; color: #FFFFFF">L</span><span><span class="hh-rv-name">Lisa W.</span><span class="hh-rv-meta">Google review · March 2025</span></span></figcaption></figure></div>
+    </div>
+  </section>
+
+  <section>
+    <div style="max-width: 1280px; margin: 0 auto; padding: 96px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr)); gap: 64px; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 22px">
+        <h2 style="margin: 0; font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 46px; line-height: 1.05"><span lang="mi">Kia ora</span>, meet Jo</h2>
+        <p style="margin: 0; font-size: 21px; line-height: 1.5; font-weight: 600">Hire Health is run by Jo Vickery, and she looks after every hire personally.</p>
+        <p style="margin: 0; color: #3B4A6B">Jo is a registered nurse. In 2022 she faced a 12-month wait for a hospital Holter monitor, until readings from her own smartwatch got her diagnosed and treated within a week. She started Hire Health so other people can get answers that quickly too.</p>
+        
+      </div>
+      <div class="hh-jo"><img class="hh-jo-img" data-par="0.05" src="img/jo.jpg" alt="Jo Vickery, founder of Hire Health, smiling in the doorway of a caravan"><a class="hh-jo-card hh-arrow" href="about.html" data-par="0.12"><span class="hh-jo-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F2A5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></span><span><span class="hh-jo-sub">Founder of Hire Health</span><span class="hh-jo-link">Read Jo's story<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></span></a></div>
+    </div>
+  </section>
+
+  <section>
+    <div style="max-width: 1280px; margin: 0 auto; padding: 0 40px 96px">
+      <div style="border-radius: 32px; background: #C2D4F4; padding: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px 64px; align-items: center; position: relative; overflow: hidden">
+        <div style="display: flex; flex-direction: column; gap: 18px; position: relative">
+          <h2 style="margin: 0; font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 42px; line-height: 1.05">For health professionals</h2>
+          <p style="margin: 0; font-size: 19px">Refer through SR Referrals from Indici, Medtech Evolution or MyPractice. Reports come back to the practice.</p>
+          <div style="padding-top: 6px"><a class="hh-btn" href="health-professionals.html" style="display: inline-flex; align-items: center; height: 58px; padding: 0 30px; border-radius: 999px; background: #0F2A5C; color: #FFFFFF; font-weight: 700; font-size: 18px; text-decoration: none">How referrals work</a></div>
+        </div>
+        <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; position: relative; border-top: 1px solid #93AEDF">
+          <li style="border-bottom: 1px solid #93AEDF"><a class="hh-arrow" href="refer.html" style="display: flex; justify-content: space-between; align-items: center; padding: 18px 0; color: #0F2A5C; font-weight: 700; text-decoration: none">Refer through SR Referrals<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+          <li style="border-bottom: 1px solid #93AEDF"><a class="hh-arrow" href="health-professionals.html#reports" style="display: flex; justify-content: space-between; align-items: center; padding: 18px 0; color: #0F2A5C; font-weight: 700; text-decoration: none">Sample reports<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+          <li style="border-bottom: 1px solid #93AEDF"><a class="hh-arrow" href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 18px 0; color: #0F2A5C; font-weight: 700; text-decoration: none">PHOs and funders<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #F2F6FD">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 96px 40px; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-start">
+      <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 24px">
+        <h2 style="margin: 0; font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 46px; line-height: 1.05"><span lang="mi" style="display: block; font-family: Figtree, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #3B4A6B; margin-bottom: 14px">Ngā pātai</span>Common questions</h2>
+        <p style="margin: 0; color: #3B4A6B">Quick answers to what people ask us most.</p>
+        <a class="hh-arrow" href="faqs.html" style="font-weight: 700; font-size: 17px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px">All FAQs<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a>
+        <div style="margin-top: 12px; padding-top: 20px; border-top: 1px solid #D6E0F2; font-size: 16px; color: #3B4A6B">Still stuck? <a href="#" style="font-weight: 700; text-decoration: none">Call us 021 299 0665</a></div>
+      </div>
+      <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; border-top: 1px solid #C9D6EE">
+        <details name="hh-faq" open="" style="border-bottom: 1px solid #C9D6EE; padding: 4px 0"><summary style="cursor: pointer; padding: 20px 0; font-weight: 700; font-size: 20px; list-style: none; display: flex; justify-content: space-between; gap: 16px">Do I need a GP referral?<span aria-hidden="true" class="hh-pm"></span></summary><p style="margin: 0 0 20px; color: #3B4A6B; max-width: 640px">No, you can order online yourself. We strongly recommend adding your GP's details when you order, so we can send them the report.</p></details>
+        <details name="hh-faq" style="border-bottom: 1px solid #C9D6EE; padding: 4px 0"><summary style="cursor: pointer; padding: 20px 0; font-weight: 700; font-size: 20px; list-style: none; display: flex; justify-content: space-between; gap: 16px">How long does delivery take?<span aria-hidden="true" class="hh-pm"></span></summary><p style="margin: 0 0 20px; color: #3B4A6B">We courier it overnight, so it&#x27;s usually with you in 1 to 2 working days. Courier there and back is $15 ($24 rural), paid at checkout.</p></details>
+        <details name="hh-faq" style="border-bottom: 1px solid #C9D6EE; padding: 4px 0"><summary style="cursor: pointer; padding: 20px 0; font-weight: 700; font-size: 20px; list-style: none; display: flex; justify-content: space-between; gap: 16px">What does the deposit cover?<span aria-hidden="true" class="hh-pm"></span></summary><p style="margin: 0 0 20px; color: #3B4A6B">It&#x27;s $100, added to your cart with the monitor, and it comes back once the monitor is returned. Late returns cost $25 a day from the deposit.</p></details>
+        <details name="hh-faq" style="border-bottom: 1px solid #C9D6EE; padding: 4px 0"><summary style="cursor: pointer; padding: 20px 0; font-weight: 700; font-size: 20px; list-style: none; display: flex; justify-content: space-between; gap: 16px">Who reads my results?<span aria-hidden="true" class="hh-pm"></span></summary><p style="margin: 0 0 20px; color: #3B4A6B">Your GP or specialist. We collect the data and send them the report, but we don&#x27;t analyse or interpret it. Your health professional reads it and talks you through what it means.</p></details>
+        <details name="hh-faq" style="border-bottom: 1px solid #C9D6EE; padding: 4px 0"><summary style="cursor: pointer; padding: 20px 0; font-weight: 700; font-size: 20px; list-style: none; display: flex; justify-content: space-between; gap: 16px">How do I send the monitor back?<span aria-hidden="true" class="hh-pm"></span></summary><p style="margin: 0 0 20px; color: #3B4A6B">Pack it in the case, then the prepaid courier bag, and book a pickup or drop it at a post shop. We&#x27;ll email you a reminder the day before it&#x27;s due back.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <footer style="border-top: 1px solid #E3EAF6">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 104px 40px 48px; display: flex; flex-direction: column; gap: 80px">
+      <div style="display: flex; flex-wrap: wrap; gap: 56px 96px">
+        <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 16px">
+          <span style="display: inline-flex; align-items: center; gap: 12px; align-self: flex-start"><svg aria-hidden="true" viewBox="0 0 100 92" style="height: 52px; width: auto; display: block; flex: none"><defs><clipPath id="lgF"><rect x="0" y="0" width="100" height="47"></rect></clipPath></defs><path d="M50 88 C22 68 4 52 4 31 C4 16 15 5 29 5 C38 5 45 10 50 18 C55 10 62 5 71 5 C85 5 96 16 96 31 C96 52 78 68 50 88 Z" fill="#245FCC"></path><path d="M50 88 C22 68 4 52 4 31 C4 16 15 5 29 5 C38 5 45 10 50 18 C55 10 62 5 71 5 C85 5 96 16 96 31 C96 52 78 68 50 88 Z" fill="#3871DC" clip-path="url(#lgF)"></path><path d="M9 47 H29 L33 41 L37 47 H41 L46.5 25 L53 69 L58 39 L61.5 47 H91" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'League Spartan', Figtree, sans-serif; font-weight: 700; font-size: 32px; line-height: 0.9; letter-spacing: 0.02em; color: #245FCC; padding-top: 4px">HIRE HEALTH</span><span style="font-family: Figtree, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.2em; color: #245FCC; line-height: 1">MEDICAL DEVICES FOR HIRE</span></span></span>
+          <a href="#" style="font-weight: 700; font-size: 20px; text-decoration: none; color: #0F2A5C">Call us 021 299 0665</a>
+          <a href="mailto:hello@hirehealth.co.nz" style="text-decoration: none; font-size: 17px">hello@hirehealth.co.nz</a>
+          <div style="font-size: 16px; color: #3B4A6B">Mon to Fri, 9am to 5pm. Weekends too if you're starting a test or need help.</div>
+        </div>
+        <div style="flex: 3 1 640px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 48px; font-size: 16px; line-height: 1.5">
+          <div style="display: flex; flex-direction: column; gap: 16px"><div style="font-weight: 700">Monitors</div><a href="holter.html" style="color: #3B4A6B; text-decoration: none">Holter monitor hire</a><a href="blood-pressure.html" style="color: #3B4A6B; text-decoration: none">Blood pressure monitor hire</a><a href="how-it-works.html" style="color: #3B4A6B; text-decoration: none">How it works</a><a href="referred.html" style="color: #3B4A6B; text-decoration: none">Referred by your GP?</a></div>
+          <div style="display: flex; flex-direction: column; gap: 16px"><div style="font-weight: 700">Help</div><a href="help.html" style="color: #3B4A6B; text-decoration: none">Set-up guides</a><a href="help.html#safe" style="color: #3B4A6B; text-decoration: none">Is it safe for me?</a><a href="#" style="color: #3B4A6B; text-decoration: none">Returning your monitor</a><a href="faqs.html" style="color: #3B4A6B; text-decoration: none">FAQs</a><a href="faqs.html#articles" style="color: #3B4A6B; text-decoration: none">Articles</a></div>
+          <div style="display: flex; flex-direction: column; gap: 16px"><div style="font-weight: 700">Health professionals</div><a href="health-professionals.html" style="color: #3B4A6B; text-decoration: none">How referrals work</a><a href="refer.html" style="color: #3B4A6B; text-decoration: none">Refer through SR Referrals</a><a href="health-professionals.html#reports" style="color: #3B4A6B; text-decoration: none">Sample reports</a><a href="#" style="color: #3B4A6B; text-decoration: none">PHOs and funders</a><a href="#" style="color: #3B4A6B; text-decoration: none">Staff training and support</a></div>
+          <div style="display: flex; flex-direction: column; gap: 16px"><div style="font-weight: 700">Hire Health</div><a href="about.html" style="color: #3B4A6B; text-decoration: none">About</a><a href="about.html#reviews" style="color: #3B4A6B; text-decoration: none">Reviews</a><a href="contact.html" style="color: #3B4A6B; text-decoration: none">Contact</a></div>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; padding-top: 36px; border-top: 1px solid #E3EAF6; font-size: 15px; color: #3B4A6B">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 24px"><span>© Hire Health Limited</span><a href="hire-terms.html" style="color: #3B4A6B">Hire terms</a><a href="#" style="color: #3B4A6B">Privacy and health information</a><a href="#" style="color: #3B4A6B">Delivery and returns</a><a href="#" style="color: #3B4A6B">Accessibility</a></div>
+        <div>Card, Apple Pay, Afterpay</div>
+        <div id="hh-nurse-note" style="flex-basis: 100%; font-size: 14px">* Registered nurse available Monday to Friday, 9am to 5pm.</div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+<script>history.scrollRestoration='manual';
+/* Hire Health motion layer: scroll reveals, sticky hire bar, hero pulse pause */
+(function () {
+  var root = document.documentElement;
+  if (!('IntersectionObserver' in window)) return;
+  root.classList.add('hh-motion');
+
+  var GAPS = [0, 80, 140, 190, 230, 260];
+  var gap = function (i) { return i < GAPS.length ? GAPS[i] : 260 + (i - 5) * 25; };
+  var GROUP = /^(ARTICLE|FIGURE|LI|DETAILS)$/;
+
+  function itemsOf(sec) {
+    var c = sec;
+    var only = sec.children.length === 1 ? sec.firstElementChild : null;
+    if (only && only.tagName === 'DIV' && !only.style.background) c = only;
+    var out = [];
+    Array.prototype.forEach.call(c.children, function (ch) {
+      var kids = Array.prototype.slice.call(ch.children);
+      if (kids.length >= 2 && kids.every(function (k) { return GROUP.test(k.tagName); })) out.push.apply(out, kids);
+      else out.push(ch);
+    });
+    return out;
+  }
+
+  var sections = document.querySelectorAll('main > section, [data-page] > section');
+  Array.prototype.forEach.call(sections, function (sec, si) {
+    if (si < 2) return; // hero has its own entrance, trust bar stays put
+    itemsOf(sec).forEach(function (el, i) {
+      el.setAttribute('data-r', '');
+      if (i === 0) el.style.setProperty('--rise', '14px');
+    });
+  });
+
+  // How it works: mobile connectors grow between steps
+  var hiwList = document.querySelector('ol');
+  if (hiwList) {
+    Array.prototype.forEach.call(hiwList.children, function (li) {
+      var conn = li.querySelector('span[style*="width: 3px"]');
+      if (conn) conn.setAttribute('data-conn', '');
+    });
+  }
+
+  // ECG strips: hold each sweep until it is on screen, pause it when it leaves
+  Array.prototype.forEach.call(document.querySelectorAll('svg.hh-ecg'), function (svg) {
+    if (!svg.pauseAnimations) return;
+    svg.pauseAnimations(); svg.setCurrentTime(0);
+    new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) svg.unpauseAnimations(); else svg.pauseAnimations();
+    }, { threshold: 0.2 }).observe(svg);
+  });
+
+  // Reveal in batches: elements arriving together stagger together
+  var io = new IntersectionObserver(function (entries) {
+    var batch = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+    batch.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+    batch.forEach(function (el, i) {
+      el.style.setProperty('--d', (el.dataset.fixed ? el.dataset.fixed : gap(i)) + 'ms');
+      el.classList.add('is-in');
+      io.unobserve(el);
+      if (el.classList.contains('hh-card')) {
+        // hand the card back to its hover styles once it has arrived
+        setTimeout(function () { el.removeAttribute('data-r'); el.classList.remove('is-in'); }, 700 + (parseInt(el.style.getPropertyValue('--d'), 10) || 0));
+      }
+    });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-r]'), function (el) { io.observe(el); });
+
+  var hero = sections[0];
+
+  // Mobile sticky hire bar: up once the hero buttons scroll away
+  var bar = document.querySelector('[aria-label^="Sticky hire bar"]');
+  var cta = hero && hero.querySelector('.hh-lime, a[style*="#C8F169"]');
+  if (bar && cta) {
+    new IntersectionObserver(function (e) {
+      var past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
+      bar.classList.toggle('is-up', past);
+    }).observe(cta);
+  }
+
+  // Report stack: send the top card away (drag, or pick the card behind) and the other comes forward
+  Array.prototype.forEach.call(document.querySelectorAll('[data-report-stack]'), function (stack) {
+    var wrap = stack.closest('.hh-stack-wrap') || stack.parentNode;
+    var nav = Array.prototype.slice.call(document.querySelectorAll('[data-show]'));
+    var cards = Array.prototype.slice.call(stack.querySelectorAll(':scope > [data-report]'));
+    var cs = getComputedStyle(stack);
+    var FRONT = cs.getPropertyValue('--pose-front').trim(), BACK = cs.getPropertyValue('--pose-back').trim();
+    var busy = false, D = 720;
+    var front = function () { return cards.filter(function (c) { return !c.classList.contains('is-back'); })[0]; };
+    var other = function (c) { return cards.filter(function (x) { return x !== c; })[0]; };
+    function sync() { var f = front().dataset.report; nav.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.show === f)); }); }
+    function swap(start, dir) {
+      if (busy) return;
+      var out = front(), inc = other(out);
+      if (reduce || !out.animate) { out.style.transform = ''; out.classList.add('is-back'); inc.classList.remove('is-back'); sync(); return; }
+      busy = true;
+      cards.forEach(function (c) { c.style.transition = 'none'; });
+      var eo = 'cubic-bezier(0.23, 1, 0.32, 1)', eio = 'cubic-bezier(0.77, 0, 0.175, 1)';
+      var away = 'translate(' + (dir * 62) + '%, 4%) rotate(' + (dir * 12) + 'deg)';
+      var a1 = out.animate([
+        { transform: start || FRONT, easing: eo },
+        { transform: away, offset: 0.42, easing: eio },
+        { transform: BACK }
+      ], { duration: D, fill: 'forwards' });
+      var a2 = inc.animate([
+        { transform: BACK, easing: eo },
+        { transform: BACK, offset: 0.12, easing: eo },
+        { transform: FRONT }
+      ], { duration: D * 0.8, fill: 'forwards' });
+      var tint = [];
+      try {
+        tint.push(inc.animate([{ opacity: 1 }, { opacity: 0 }], { pseudoElement: '::after', duration: D * 0.5, fill: 'forwards', easing: eo }));
+        out.classList.add('is-tinting');
+        tint.push(out.animate([{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1 }], { pseudoElement: '::after', duration: D, fill: 'forwards' }));
+      } catch (err) {}
+      setTimeout(function () { out.style.zIndex = 0; }, D * 0.42);
+      setTimeout(function () {
+        out.style.transform = ''; out.style.zIndex = '';
+        out.classList.add('is-back'); inc.classList.remove('is-back');
+        a1.cancel(); a2.cancel(); tint.forEach(function (t) { t.cancel(); }); out.classList.remove('is-tinting');
+        requestAnimationFrame(function () { cards.forEach(function (c) { c.style.transition = ''; }); });
+        sync(); busy = false;
+      }, D);
+    }
+    // pick the card behind, or use the buttons
+    cards.forEach(function (c) { c.addEventListener('click', function (e) { if (c.classList.contains('is-back') && !dragged) swap(null, -1); }); });
+    nav.forEach(function (b) {
+      b.addEventListener('click', function () { stack.classList.remove('is-peek'); if (b.dataset.show !== front().dataset.report) swap(null, -1); });
+      // hovering the name of the report behind fans it out a little more
+      b.addEventListener('mouseenter', function () { if (b.dataset.show !== front().dataset.report) stack.classList.add('is-peek'); });
+      b.addEventListener('mouseleave', function () { stack.classList.remove('is-peek'); });
+    });
+    // drag the top card away
+    var dragging = false, dragged = false, x0 = 0, dx = 0, lastX = 0, lastT = 0, vel = 0, card = null, pid = null;
+    stack.addEventListener('pointerdown', function (e) {
+      if (busy || dragging || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      var c = e.target.closest('[data-report]');
+      if (!c || c.classList.contains('is-back') || e.target.closest('a, button')) return;
+      dragging = true; dragged = false; card = c; pid = e.pointerId; x0 = lastX = e.clientX; lastT = e.timeStamp; dx = 0; vel = 0;
+    });
+    stack.addEventListener('pointermove', function (e) {
+      if (!dragging || e.pointerId !== pid) return;
+      dx = e.clientX - x0;
+      if (!dragged && Math.abs(dx) > 6) { dragged = true; stack.classList.add('is-dragging'); card.setPointerCapture(pid); card.style.transition = 'none'; }
+      if (!dragged) return;
+      var dt = Math.max(1, e.timeStamp - lastT); vel = (e.clientX - lastX) / dt; lastX = e.clientX; lastT = e.timeStamp;
+      card.style.transform = 'translateX(' + dx + 'px) rotate(' + (-1.5 + dx * 0.035) + 'deg)';
+    });
+    function end(e) {
+      if (!dragging || (e && e.pointerId !== pid)) return;
+      dragging = false; stack.classList.remove('is-dragging');
+      if (!dragged) return;
+      var current = card.style.transform;
+      if (Math.abs(dx) > 110 || Math.abs(vel) > 0.5) swap(current, dx < 0 ? -1 : 1);
+      else { card.style.transition = 'transform 400ms cubic-bezier(0.23, 1, 0.32, 1)'; card.style.transform = ''; }
+      setTimeout(function () { dragged = false; }, 50);
+    }
+    stack.addEventListener('pointerup', end);
+    stack.addEventListener('pointercancel', end);
+    sync();
+    // first time the stack scrolls into view, the cards slide in from the side one at a time: back card, then the front one lands on top
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && stack.animate) {
+      stack.classList.add('is-pre'); busy = true;
+      var eio = new IntersectionObserver(function (e) {
+        if (!e[0].isIntersecting) return;
+        eio.disconnect();
+        var order = [other(front()), front()], ease = 'cubic-bezier(0.23, 1, 0.32, 1)', STEP = 420, DUR = 900, anims = [];
+        order.forEach(function (c, i) {
+          var pose = c.classList.contains('is-back') ? BACK : FRONT;
+          c.style.transition = 'none';
+          anims.push(c.animate([
+            { transform: 'translateX(115%) rotate(' + (14 - i * 4) + 'deg)', opacity: 0, easing: ease },
+            { opacity: 1, offset: 0.35 },
+            { transform: pose, opacity: 1 }
+          ], { duration: DUR, delay: i * STEP, fill: 'both' }));
+        });
+        stack.classList.remove('is-pre');
+        setTimeout(function () {
+          anims.forEach(function (a) { a.cancel(); });
+          requestAnimationFrame(function () { cards.forEach(function (c) { c.style.transition = ''; }); });
+          busy = false;
+        }, DUR + STEP + 40);
+      }, { threshold: 0.6, rootMargin: '0px 0px -20% 0px' }); // wait until the stack is well into view, not just peeking in
+      eio.observe(stack);
+    }
+  });
+
+  // Live Holter: heart rate ticks with the trace, recorded time counts up
+  var reduceHr = reduce;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-live-hr]'), function (card) {
+    var rate = card.querySelector('[data-hr-tile="rate"] [data-hr-val]');
+    var time = card.querySelector('[data-hr-tile="time"] [data-hr-val]');
+    var mins = 18 * 60 + 24, t = null;
+    function tick() {
+      rate.textContent = String(68 + Math.round(Math.random() * 8));
+      mins += 1;
+      time.textContent = Math.floor(mins / 60) + ' h ' + (mins % 60) + ' m';
+      if (!reduceHr) { rate.classList.remove('is-new'); void rate.offsetWidth; rate.classList.add('is-new'); }
+    }
+    new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { if (!t) t = setInterval(tick, 4200); }
+      else if (t) { clearInterval(t); t = null; }
+    }, { threshold: 0.2 }).observe(card);
+  });
+
+  // Live blood pressure: a new reading every 5 seconds while the card is on screen
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-live-bp]'), function (card) {
+    var svg = card.querySelector('[data-bp-chart]'); if (!svg) return;
+    var D = svg.dataset, w = +D.w, h = +D.h, pl = +D.pl, pr = +D.pr, pt = +D.pt, pb = +D.pb;
+    var pw = w - pl - pr, ph = h - pt - pb;
+    var plot = svg.querySelector('[data-bp-plot]');
+    var keys = ['sys', 'dia'];
+    var data = {}, line = {}, dots = {}, now = {}, col = {};
+    keys.forEach(function (k) {
+      line[k] = svg.querySelector('[data-bp-line="' + k + '"]');
+      dots[k] = svg.querySelector('[data-bp-dots="' + k + '"]');
+      now[k] = svg.querySelector('[data-bp-now="' + k + '"]');
+      col[k] = line[k].getAttribute('stroke');
+      data[k] = line[k].getAttribute('points').split(' ').map(function (p) { return +p.split(',')[1]; })
+        .map(function (yy) { return Math.round(60 + 90 * (1 - (yy - pt) / ph)); });
+      now[k].removeAttribute('transform');
+    });
+    var N = data.sys.length, step = pw / (N - 1);
+    var Y = function (v) { return pt + ph * (1 - (v - 60) / 90); };
+    var X = function (i) { return pl + i * step; };
+    function draw() {
+      keys.forEach(function (k) {
+        line[k].setAttribute('points', data[k].map(function (v, i) { return X(i).toFixed(1) + ',' + Y(v).toFixed(1); }).join(' '));
+        dots[k].innerHTML = data[k].map(function (v, i) {
+          return '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="2.6" fill="#FFFFFF" stroke="' + col[k] + '" stroke-width="1.6"/>';
+        }).join('');
+      });
+    }
+    function placeNow() {
+      keys.forEach(function (k) { now[k].style.transform = 'translate(' + X(N - 1) + 'px,' + Y(data[k][N - 1]) + 'px)'; });
+    }
+    placeNow();
+    var tile = function (key) { return card.querySelector('[data-bp-tile="' + key + '"]'); };
+    var count = 41, timer = null, busy = false, started = false;
+    function setVal(key, val, sub) {
+      var t = tile(key), v = t.querySelector('[data-bp-val]');
+      v.textContent = val; if (sub) t.querySelector('[data-bp-sub]').textContent = sub;
+      v.classList.remove('is-new'); void v.offsetWidth; v.classList.add('is-new');
+    }
+    function reading() {
+      if (busy) return; busy = true;
+      card.classList.add('is-measuring');
+      tile('latest').querySelector('[data-bp-sub]').textContent = 'Measuring…';
+      setTimeout(function () {
+        var s0 = data.sys[N - 1];
+        var s = Math.max(114, Math.min(140, Math.round(s0 + (Math.random() * 10 - 5) + (127 - s0) * 0.25)));
+        var d = Math.round(s * 0.63 + (Math.random() * 4 - 2));
+        data.sys.push(s); data.dia.push(d);
+        draw();
+        card.classList.remove('is-measuring');
+        setVal('latest', s + '/' + d, card.hasAttribute('data-short') ? 'mmHg' : 'mmHg · just now');
+        setVal('pulse', String(66 + Math.round(Math.random() * 10)));
+        count += 1; setVal('count', String(count));
+        keys.forEach(function (k) {
+          now[k].classList.toggle('is-shifting', !reduce);
+          now[k].style.transform = 'translate(' + X(N - 1) + 'px,' + Y(data[k][N]) + 'px)';
+        });
+        plot.classList.toggle('is-shifting', !reduce);
+        plot.style.transform = 'translateX(' + (-step) + 'px)';
+        setTimeout(function () {
+          plot.classList.remove('is-shifting'); plot.style.transform = '';
+          keys.forEach(function (k) { data[k].shift(); now[k].classList.remove('is-shifting'); });
+          draw(); placeNow(); busy = false;
+        }, reduce ? 0 : 620);
+      }, 1500);
+    }
+    new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { if (!timer) { setTimeout(reading, started ? 800 : 2400); started = true; timer = setInterval(reading, 5000); } }
+      else if (timer) { clearInterval(timer); timer = null; }
+    }, { threshold: 0.3 }).observe(card);
+  });
+})();
+</script>
+<script>
+/* Option C: floating bar and a light scroll parallax on the hero layers. No pointer tracking, no blur-out */
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.querySelector('.hh-bar, .hh-bar-m');
+  function onBar() { if (bar) bar.classList.toggle('is-scrolled', scrollY > 8); }
+  addEventListener('scroll', onBar, { passive: true }); onBar();
+  var hero0 = document.querySelector('.hh-full'), tr0 = hero0 && hero0.querySelector('.hh-trace'), ecg0 = hero0 && hero0.querySelector('.hh-float .hh-ecg');
+  function placeTrace() {
+    if (!tr0 || !ecg0 || !tr0.offsetHeight) return;
+    var card0 = ecg0.parentElement, t = 0, el = card0; while (el && el !== hero0) { t += el.offsetTop; el = el.offsetParent; }
+    var a = card0.getBoundingClientRect(), b = ecg0.getBoundingClientRect();
+    tr0.style.top = (t + (b.top - a.top) + b.height * 0.6 - 120) + 'px';
+  }
+  placeTrace(); addEventListener('resize', placeTrace); addEventListener('load', placeTrace);
+  if (reduce) return;
+  var hero = hero0; if (!hero) return;
+  var mobile = hero.classList.contains('hh-pixel-m');
+  var q = function (s) { return hero.querySelector(s); };
+  var photo = q('.hh-photo'), card = q('.hh-float'), pill = q('.hh-pill');
+  var S = mobile ? { photo: -0.02, card: -0.04, pill: -0.03 } : { photo: -0.03, card: -0.07, pill: -0.1 };
+  var queued = false;
+  function put(el, y) { if (el) el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)'; }
+  function frame() {
+    queued = false;
+    var y = Math.max(0, Math.min(scrollY, hero.offsetHeight));
+    put(photo, y * S.photo); put(card, y * S.card); put(pill, y * S.pill);
+  }
+  addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(frame); } }, { passive: true });
+  frame();
+})();
+</script>
+
+<script>
+(function(){
+  /* Option C: "Easy for you" tiles and cards simply fade in once as they come on screen */
+  var els = [].slice.call(document.querySelectorAll('.hh-easy .hh-blur, .hh-easy .hh-tile'));
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { threshold: 0.2 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+
+<script>
+/* How it works: the ECG draws across at 72 bpm and each step lands on its beat */
+(function () {
+  var hiw = document.querySelector('[data-hiw]'); if (!hiw) return;
+  hiw.removeAttribute('data-r'); hiw.classList.remove('is-in');
+  var vert = hiw.classList.contains('hh-hiw-v');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var svg = hiw.querySelector('.hh-strip'), base = svg.querySelector('.hh-strip-base'), glow = svg.querySelector('.hh-strip-glow');
+  var head = svg.querySelector('.hh-strip-head'), halo = svg.querySelector('.hh-strip-halo'), clip = svg.querySelector('clipPath rect');
+  var steps = [].slice.call(hiw.querySelectorAll('.hh-step')), nodes = steps.map(function (s) { return s.querySelector('.hh-node'); });
+  var BEAT = 833, B = vert ? 22 : 40, K = vert ? 0.7 : 1, pts = [], anchors = [], L = 0, T = 0, t0 = 0, state = 'idle';
+  function beat(s) {
+    var o = [], q = function (a, b, h, n) { for (var k = 0; k <= n; k++) { var t = k / n; o.push([a + (b - a) * t, -h * Math.sin(Math.PI * t)]); } };
+    q(s - 62, s - 38, 5, 6); o.push([s - 14, 0], [s - 9, 4], [s - 3, -34], [s + 4, 12], [s + 9, 0], [s + 24, 0]); q(s + 24, s + 56, 8, 8);
+    return o;
+  }
+  function xy(a, off) { return vert ? [B - off * K, a] : [a, B + off * K]; }
+  function build() {
+    var r = svg.getBoundingClientRect(); L = vert ? r.height : r.width;
+    var sp = nodes.map(function (n) { var b = n.getBoundingClientRect(); return (vert ? b.top + b.height / 2 - r.top : b.left + b.width / 2 - r.left) - 66; });
+    var d = (sp[sp.length - 1] - sp[0]) / (sp.length - 1), all = sp.slice(), x;
+    if (!vert) { for (x = sp[0] - d; x > -40; x -= d) all.unshift(x); for (x = sp[sp.length - 1] + d; x < L + 40; x += d) all.push(x); }
+    pts = [[0, 0]]; all.forEach(function (s) { pts.push.apply(pts, beat(s)); }); pts.push([L, 0]);
+    pts = pts.filter(function (p, i) { return i === 0 || p[0] > pts[i - 1][0]; });
+    var dd = 'M' + pts.map(function (p) { var c = xy(p[0], p[1]); return c[0].toFixed(1) + ' ' + c[1].toFixed(1); }).join(' L');
+    base.setAttribute('d', dd); glow.setAttribute('d', dd);
+    var v = d / BEAT; anchors = [[0, 0]];
+    sp.forEach(function (s, i) { anchors.push([s + 9, (sp[0] + 9) / v + i * BEAT]); });
+    var last = anchors[anchors.length - 1]; anchors.push([L, last[1] + (L - last[0]) / v]); T = anchors[anchors.length - 1][1];
+  }
+  function alongAt(t) { for (var i = 1; i < anchors.length; i++) if (t <= anchors[i][1]) { var a = anchors[i - 1], b = anchors[i]; return a[0] + (b[0] - a[0]) * (t - a[1]) / (b[1] - a[1]); } return L; }
+  function offAt(a) { for (var i = 1; i < pts.length; i++) if (a <= pts[i][0]) { var p = pts[i - 1], q = pts[i]; return p[1] + (q[1] - p[1]) * (a - p[0]) / (q[0] - p[0]); } return 0; }
+  function reveal(a) { clip.setAttribute(vert ? 'height' : 'width', Math.max(0, a).toFixed(1)); }
+  function finish() { reveal(L + 80); steps.forEach(function (s) { s.classList.add('is-on'); }); hiw.classList.remove('is-run'); hiw.classList.add('is-done'); state = 'done'; setTimeout(function () { hiw.classList.add('is-settled'); }, reduce ? 0 : 1000); }
+  function frame(now) {
+    var t = now - t0, a = alongAt(t), c = xy(a, offAt(a));
+    reveal(a); head.setAttribute('cx', c[0]); head.setAttribute('cy', c[1]); halo.setAttribute('cx', c[0]); halo.setAttribute('cy', c[1]);
+    for (var i = 0; i < steps.length; i++) if (t >= anchors[i + 1][1]) steps[i].classList.add('is-on');
+    if (t < T) requestAnimationFrame(frame); else finish();
+  }
+  build();
+  addEventListener('resize', function () { build(); if (state === 'done') reveal(L + 80); });
+  if (reduce || !('IntersectionObserver' in window)) { finish(); return; }
+  new IntersectionObserver(function (e, io) {
+    if (!e[0].isIntersecting) return; io.disconnect(); build();
+    state = 'run'; hiw.classList.add('is-run'); requestAnimationFrame(function (now) { t0 = now; frame(now); });
+  }, { threshold: vert ? 0.15 : 0.45 }).observe(hiw);
+  new IntersectionObserver(function (e) { hiw.classList.toggle('is-paused', !e[0].isIntersecting); }).observe(hiw);
+})();
+</script>
+<script>
+/* Parallax for [data-par] layers: each drifts against the scroll by its own amount, relative to the screen centre */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = [].slice.call(document.querySelectorAll('[data-par]')); if (!els.length) return;
+  var q = false;
+  function frame() {
+    q = false; var vh = innerHeight;
+    els.forEach(function (el) {
+      var r = el.parentElement.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return;
+      var c = r.top + r.height / 2 - vh / 2;
+      el.style.transform = 'translate3d(0,' + (-c * parseFloat(el.dataset.par) * 0.5).toFixed(1) + 'px,0)';
+    });
+  }
+  addEventListener('scroll', function () { if (!q) { q = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener('resize', frame); frame();
+})();
+</script>
+
+<script>
+/* FAQs: one open at a time (the name attribute does it natively; this covers older browsers) */
+(function () {
+  var all = document.querySelectorAll('details[name="hh-faq"]');
+  Array.prototype.forEach.call(all, function (d) {
+    d.addEventListener('toggle', function () { if (!d.open) return;
+      Array.prototype.forEach.call(all, function (o) { if (o !== d && o.open) o.open = false; }); });
+  });
+})();
+</script>
+<style>.hh-mcard{cursor:pointer;transition:box-shadow 250ms cubic-bezier(.23,1,.32,1)}
+@media (hover:hover) and (pointer:fine){.hh-mcard:hover{box-shadow:0 0 0 1px #C2D4F4,0 -10px 48px -20px rgba(15,42,92,.5)!important}.hh-mcard:hover .hh-lime{background:#0F2A5C!important;color:#C8F169!important}.hh-mcard:hover .hh-lime svg{transform:translateX(4px)}}
+.hh-mcard .hh-lime svg{transition:transform 200ms cubic-bezier(.23,1,.32,1)}
+@media (prefers-reduced-motion:reduce){.hh-mcard,.hh-mcard .hh-lime svg{transition:none}}</style>
+<script>document.querySelectorAll('.hh-mcard').forEach(function(c){var a=c.querySelector('a[href$=".html"]');if(!a)return;c.addEventListener('click',function(e){if(e.target.closest('a,button'))return;if(window.getSelection&&String(window.getSelection()))return;location.href=a.getAttribute('href')})})</script>
+</body>
+</html>
+
+</body></html>
