@@ -112,7 +112,7 @@
     b.addEventListener('click', function () {
       var g = b.closest('.gallery'), img = g.querySelector('.gallery-main img');
       Array.prototype.forEach.call(g.querySelectorAll('.thumbs button'), function (o) { o.setAttribute('aria-pressed', o === b); });
-      if (b.dataset.src) { img.src = b.dataset.src; img.alt = b.dataset.alt || ''; }
+      if (b.dataset.src) { img.removeAttribute('srcset'); img.src = b.dataset.src; img.alt = b.dataset.alt || ''; g.querySelector('.gallery-main').classList.toggle('is-photo', b.hasAttribute('data-photo')); }
     });
   });
 
